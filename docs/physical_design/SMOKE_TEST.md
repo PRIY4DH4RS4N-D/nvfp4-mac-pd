@@ -1,6 +1,6 @@
 # Counter implementation and inspection record
 
-Simulation VERIFIED. Icarus passed 262 checks. Generic Yosys synthesis produced 24 cells including 8 enabled synchronous-reset flops and 16 combinational cells. No SKY130 mapping, timing or layout results yet. The synchronous active-high reset takes precedence over enable. Increment wraps from 255 to zero. Test stimulus changes on falling edges and samples one nanosecond after rising edges to avoid register update races.
+Initial generic test. Icarus passed 262 checks. Generic Yosys synthesis produced 24 cells including 8 enabled synchronous-reset flops and 16 combinational cells. See subsequent implementation below. The synchronous active-high reset takes precedence over enable. Increment wraps from 255 to zero. Test stimulus changes on falling edges and samples one nanosecond after rising edges to avoid register update races.
 
 The candidate [configuration](../../environment/smoke/config.json) uses [OpenLane design file syntax](https://openlane2.readthedocs.io/en/stable/reference/configuration.html). Start at 20 ns (50 MHz target), with a provisional 150 × 150 µm die to leave room for power straps on a tiny design. Verify configuration against the installed release. This floorplan is unsuitable for estimating accelerator density.
 
@@ -19,3 +19,9 @@ The candidate [configuration](../../environment/smoke/config.json) uses [OpenLan
 | DRC and LVS check geometry and connectivity | Layout, PDK decks, extracted and reference netlists | Record Magic/KLayout violations and Netgen comparison where supported. Distinguish skipped checks from zero violations. |
 
 Retain resolved configuration, logs, final metrics, constraints, corner names, tool versions, report paths and layout. A successful stream-out alone cannot establish signoff.
+
+## Verified run RUN_2026-12-27_13-19-59
+
+Under environment/smoke/runs, inspect final/metrics.json, 54-openroad-stapostpnr/summary.rpt and 68-netgen-lvs/reports/lvs.netgen.rpt. At 20 ns overall setup/hold slack +13.7095/+0.1250 ns, both TNS zero across nine corners. Register-only setup summary N/A. Standard-cell area 785.754 µm². Routing, Magic and KLayout DRC counts zero. Antenna nets and LVS errors zero. Netgen uniquely matched 56 devices and 53 nets. KLayout batch read final/gds/counter.gds with top counter and 25 cell definitions.
+
+All 441 TIMESCALEMOD warnings in 01-verilator-lint target one generated .bb.v. Omit design timescale in delay-free array RTL and set it in the testbench. Generic SDC used. Pre-route estimates lack routes. LEF58 enclosure interpretation limited, no long-wire threshold or explicit IR sources. EQY skipped. No fabrication claim.
