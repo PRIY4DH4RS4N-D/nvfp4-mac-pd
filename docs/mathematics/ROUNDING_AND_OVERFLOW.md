@@ -1,0 +1,2 @@
+# Conversion boundaries
+Round to nearest even. The midpoint 0.75 chooses 1, while 5 chooses 4. Finite payloads clamp at ±6. All-zero blocks use scale zero and nonzero underflow promotes the scale to the smallest positive value. Reject nonfinite input, invalid scale bytes and nonpositive tensor factors. Round the final exact ratio once to binary32 with gradual underflow and signed infinity for overflow. Integer pipeline operations are exact within the specified limits.

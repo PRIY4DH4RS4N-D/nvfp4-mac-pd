@@ -1,0 +1,2 @@
+# Scale units
+For finite nonnegative E4M3FN, least spacing 2^-9 means u = S × 512. Byte 56 gives u=512 and byte 60 gives 768. Thus P=4 yields R=1572864 or 1.5 before tensor factors. Two factors of 512 and one of 4 make 20 fractional bits. At 256 blocks the bound is 256 × 2304 × 229376², requiring 56 signed bits. Quantize rows of A and columns of B with separate tensor maxima. See [recipe](../PROJECT_SPECIFICATION.md).
