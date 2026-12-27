@@ -1,6 +1,6 @@
 {
     "DESIGN_NAME": "nexus_fp4_top",
-    "VERILOG_FILES": ["dir::rtl/arithmetic/fp4_decoder.sv", "dir::rtl/baseline/fp4_multiplier_baseline.sv", "dir::rtl/array/*.sv"],
+    "VERILOG_FILES": ["dir::rtl/arithmetic/fp4_decoder.sv", "dir::rtl/baseline/fp4_multiplier_baseline.sv", "dir::rtl/array/fp4_pe.sv", "dir::rtl/array/fp4_mac_array.sv", "dir::rtl/array/array_controller.sv", "dir::rtl/array/nexus_fp4_top.sv"],
     "CLOCK_PORT": "clk",
     "CLOCK_PERIOD": 40,
     "PNR_SDC_FILE": "dir::constraints/baseline.sdc",
