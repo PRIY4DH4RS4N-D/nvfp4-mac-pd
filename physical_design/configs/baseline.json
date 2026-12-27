@@ -1,0 +1,12 @@
+{
+    "DESIGN_NAME": "nexus_fp4_top",
+    "VERILOG_FILES": ["dir::rtl/arithmetic/fp4_decoder.sv", "dir::rtl/baseline/fp4_multiplier_baseline.sv", "dir::rtl/array/*.sv"],
+    "CLOCK_PORT": "clk",
+    "CLOCK_PERIOD": 40,
+    "PNR_SDC_FILE": "dir::constraints/baseline.sdc",
+    "SIGNOFF_SDC_FILE": "dir::constraints/baseline.sdc",
+    "FP_CORE_UTIL": 35,
+    "FP_ASPECT_RATIO": 1,
+    "PL_TARGET_DENSITY_PCT": 45,
+    "SYNTH_STRATEGY": "AREA 0"
+}
