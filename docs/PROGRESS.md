@@ -22,3 +22,7 @@ Phase 0 COMPLETED. Phase 1 BLOCKED. Phases 2–11 each NOT_STARTED. Future miles
 | 1.6 Physical learning | IN_PROGRESS | physical_design/SMOKE_TEST.md. Documented inputs, controls, outputs and failure modes. | No run artifacts to inspect. Populate from successful flow and retain any failure reports. |
 
 Offline checks cover script behavior and configuration file presence only. No installation or privileged commands executed. Phase 2 remains closed.
+
+### Phase 1 retry · 2026-12-27
+
+Owner authorized installation and continuation through Phase 4. No further phase approval pending through that point. Verification gates remain mandatory. Rechecked df, free, curl and scripts/check_environment.sh. Both HTTPS endpoints failed name resolution, and a filesystem search found no usable toolchain. Added scripts/bootstrap_host.sh and updated environment/INSTALLATION_GUIDE.md. bash -n passed. Running the script passed the 21 GiB capacity check and stopped at github.com DNS lookup before installation (exit 1). No privileged operations executed. Next action is a network-enabled host run with access to /nix. Phase 1 remains BLOCKED, Phases 2–4 NOT_STARTED.

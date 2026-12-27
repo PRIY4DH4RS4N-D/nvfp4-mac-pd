@@ -20,3 +20,7 @@ Run commands from the project Git root. No software has been installed. The curr
 6. Run scripts/check_environment.sh and scripts/run_smoke.sh sim inside the shell. Require all 262 directed comparisons. Only after a pass, run scripts/run_smoke.sh flow PEAK_GIB. It repeats simulation, checks dependencies and starts a new run. Preserve build/counter.* and environment/smoke/runs locally. Record the actual run ID and artifacts in the [inspection record](../docs/physical_design/SMOKE_TEST.md).
 
 Setup defaults to an offline plan. The python and shell actions may download software. No automatic OS installation, source replacement, cache pruning or run deletion is performed.
+
+## Host bootstrap shortcut
+
+From the project root on a network-enabled Ubuntu host, run `./scripts/bootstrap_host.sh` as the regular user. This implements the initial provisioning steps above, including tag verification, isolated Python dependencies and the official Nix installer with the OpenLane cache. Review installer prompts. Existing Nix installations are preserved and must already have cache access. After a new Nix installation open a new terminal and rerun from the same directory. The last step writes the Nix dry-run output to build/nix-plan.* for size review. No flow or PDK installation is claimed by this step. Only the failure path has been exercised in the managed workspace.
