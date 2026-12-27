@@ -1,6 +1,6 @@
 # Counter implementation and inspection record
 
-Status BLOCKED before compilation. No measured timing, area, verification or layout data exists. The synchronous active-high reset takes precedence over enable. Increment wraps from 255 to zero. Test stimulus changes on falling edges and samples one nanosecond after rising edges to avoid register update races.
+Simulation VERIFIED. Icarus passed 262 checks. Generic Yosys synthesis produced 24 cells including 8 enabled synchronous-reset flops and 16 combinational cells. No SKY130 mapping, timing or layout results yet. The synchronous active-high reset takes precedence over enable. Increment wraps from 255 to zero. Test stimulus changes on falling edges and samples one nanosecond after rising edges to avoid register update races.
 
 The candidate [configuration](../../environment/smoke/config.json) uses [OpenLane design file syntax](https://openlane2.readthedocs.io/en/stable/reference/configuration.html). Start at 20 ns (50 MHz target), with a provisional 150 × 150 µm die to leave room for power straps on a tiny design. Verify configuration against the installed release. This floorplan is unsuitable for estimating accelerator density.
 

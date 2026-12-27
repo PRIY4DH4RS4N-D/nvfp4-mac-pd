@@ -34,3 +34,7 @@ Host installer completed. Verified the OpenLane checkout, required PDK revision,
 ### Phase 1 dependency estimate · 2026-12-27
 
 1.1 VERIFIED. Host setup_environment.sh estimate log build/nix-plan.V9PNEAxi lists 540 fetches (923.3 MiB compressed, 4.9 GiB unpacked) and six local derivations for OpenLane, Python and shell infrastructure. OpenROAD, Icarus, Verilator and Yosys are fetches. Available space 28.31 GiB. Allow 10 GiB incremental including builds and scratch, keeping 8 GiB free. Next run scripts/setup_environment.sh shell 10 on the connected host and test counter simulation before PDK provisioning. No EDA installation verified yet.
+
+### Phase 1 Nix tools and counter · 2026-12-27
+
+1.2 VERIFIED. Host package build reported 135 passes and two skips. Updated environment/TOOL_VERSIONS.md. Added scripts/load_build_tools.sh for installed Make and GCC absent from the devshell bin directory. 1.5 IN_PROGRESS. scripts/run_smoke.sh sim passed 262 checks, then repeated without the time-unit warning after adding timescale to environment/smoke/counter.v (build/counter.A2ytIqju). Yosys read_verilog, synth -top counter, check -assert and stat passed (build/counter-generic.log). See physical_design/SMOKE_TEST.md. scripts/check_environment.sh now lacks only PDK verification. Storage preflight for 6 GiB passed. Next run scripts/sky130_smoke.sh in connected shell to enable the required Volare revision and test implementation. Bash syntax checked. Managed DNS still cannot resolve api.github.com.
