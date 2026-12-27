@@ -30,3 +30,7 @@ Owner authorized installation and continuation through Phase 4. No further phase
 ### Phase 1 host bootstrap update · 2026-12-27
 
 Host installer completed. Verified the OpenLane checkout, required PDK revision, Nix version, cache URL and key, Python imports and pip check (see environment/TOOL_VERSIONS.md). Added scripts/load_nix.sh to bootstrap, setup and environment checks because the existing terminal lacked the daemon profile. All six Bash scripts passed bash -n and repeated profile loading passed. scripts/setup_environment.sh estimate verified the source SHA. Managed shell needed a writable XDG_CACHE_HOME under the project, then failed DNS at api.flakehub.com (exit 1). Resume estimate on connected host. No EDA binaries, PDK or simulation verified. Phase 1 remains BLOCKED.
+
+### Phase 1 dependency estimate · 2026-12-27
+
+1.1 VERIFIED. Host setup_environment.sh estimate log build/nix-plan.V9PNEAxi lists 540 fetches (923.3 MiB compressed, 4.9 GiB unpacked) and six local derivations for OpenLane, Python and shell infrastructure. OpenROAD, Icarus, Verilator and Yosys are fetches. Available space 28.31 GiB. Allow 10 GiB incremental including builds and scratch, keeping 8 GiB free. Next run scripts/setup_environment.sh shell 10 on the connected host and test counter simulation before PDK provisioning. No EDA installation verified yet.
