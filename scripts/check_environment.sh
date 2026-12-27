@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+. scripts/load_nix.sh
 failed=0
 for tool in git python3 make gcc g++ tclsh nix-shell openlane yosys openroad sta verilator iverilog vvp klayout magic netgen; do
     if ! command -v "$tool"; then echo "MISSING $tool"; failed=1; fi

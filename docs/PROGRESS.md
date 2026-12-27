@@ -26,3 +26,7 @@ Offline checks cover script behavior and configuration file presence only. No in
 ### Phase 1 retry · 2026-12-27
 
 Owner authorized installation and continuation through Phase 4. No further phase approval pending through that point. Verification gates remain mandatory. Rechecked df, free, curl and scripts/check_environment.sh. Both HTTPS endpoints failed name resolution, and a filesystem search found no usable toolchain. Added scripts/bootstrap_host.sh and updated environment/INSTALLATION_GUIDE.md. bash -n passed. Running the script passed the 21 GiB capacity check and stopped at github.com DNS lookup before installation (exit 1). No privileged operations executed. Next action is a network-enabled host run with access to /nix. Phase 1 remains BLOCKED, Phases 2–4 NOT_STARTED.
+
+### Phase 1 host bootstrap update · 2026-12-27
+
+Host installer completed. Verified the OpenLane checkout, required PDK revision, Nix version, cache URL and key, Python imports and pip check (see environment/TOOL_VERSIONS.md). Added scripts/load_nix.sh to bootstrap, setup and environment checks because the existing terminal lacked the daemon profile. All six Bash scripts passed bash -n and repeated profile loading passed. scripts/setup_environment.sh estimate verified the source SHA. Managed shell needed a writable XDG_CACHE_HOME under the project, then failed DNS at api.flakehub.com (exit 1). Resume estimate on connected host. No EDA binaries, PDK or simulation verified. Phase 1 remains BLOCKED.

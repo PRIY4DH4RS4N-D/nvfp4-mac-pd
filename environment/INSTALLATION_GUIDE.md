@@ -1,6 +1,6 @@
-# Phase 1 installation plan · blocked before provisioning
+# Phase 1 installation plan · partial provisioning
 
-Run commands from the project Git root. No software has been installed. The current execution shell cannot resolve GitHub or the installer domain and lacks access to create /nix or configure a daemon. Use an approved network-enabled Ubuntu host session for provisioning. Never commit tool trees or caches.
+Run commands from the project Git root. Nix, the source checkout and Python venv are present. Resume with `scripts/setup_environment.sh estimate` from the Git root. The script loads the daemon profile automatically. The current execution shell cannot resolve GitHub or the installer domain and lacks access to create /nix or configure a daemon. Use an approved network-enabled Ubuntu host session for provisioning. Never commit tool trees or caches.
 
 ## Selection and limits
 
@@ -23,4 +23,4 @@ Setup defaults to an offline plan. The python and shell actions may download sof
 
 ## Host bootstrap shortcut
 
-From the project root on a network-enabled Ubuntu host, run `./scripts/bootstrap_host.sh` as the regular user. This implements the initial provisioning steps above, including tag verification, isolated Python dependencies and the official Nix installer with the OpenLane cache. Review installer prompts. Existing Nix installations are preserved and must already have cache access. After a new Nix installation open a new terminal and rerun from the same directory. The last step writes the Nix dry-run output to build/nix-plan.* for size review. No flow or PDK installation is claimed by this step. Only the failure path has been exercised in the managed workspace.
+From the project root on a network-enabled Ubuntu host, run `./scripts/bootstrap_host.sh` as the regular user. This implements the initial provisioning steps above, including tag verification, isolated Python dependencies and the official Nix installer with the OpenLane cache. Review installer prompts. Existing Nix installations are preserved and must already have cache access. After a new Nix installation open a new terminal and rerun from the same directory. The last step writes the Nix dry-run output to build/nix-plan.* for size review. No flow or PDK installation is claimed by this step. Host installation succeeded. The dependency estimate needs access to api.flakehub.com.

@@ -2,6 +2,7 @@
 # Run as the normal Ubuntu user. Only the OS and Nix installers use sudo.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+. scripts/load_nix.sh
 [[ $EUID != 0 ]] || { echo "Run as a regular user" >&2; exit 1; }
 scripts/check_storage.sh 21
 source_url=https://github.com/chipfoundry/openlane2.git
@@ -41,9 +42,4 @@ extra-trusted-public-keys = openlane.cachix.org-1:qqdwh+QMNGmZAuyeQJTH9ErW57OWSv
     echo "Open a new terminal and rerun scripts/bootstrap_host.sh to estimate the flow size."
     exit 0
 fi
-scripts/check_storage.sh 3
-mkdir -p build
-log=$(mktemp build/nix-plan.XXXXXXXX)
-echo "Nix dependency estimate: $log"
-(cd "$src" && nix-shell --dry-run --max-jobs 1 --cores 2) 2>&1 | tee "$log"
-echo "Review substitutes, build requirements and unpacked size before entering the shell."
+OPENLANE_SRC="$src" exec scripts/setup_environment.sh estimate
