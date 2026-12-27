@@ -1,0 +1,4 @@
+# Proposed verification environment, CPython 3.10. Validate after installation.
+cocotb==1.9.2
+numpy==1.26.4
+pytest==8.3.5

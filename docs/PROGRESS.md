@@ -1,6 +1,6 @@
 # Progress · 2026-12-27
 
-Phase 0 COMPLETED. Phases 1–11 each NOT_STARTED. Future milestones inherit NOT_STARTED until opened. See [roadmap](PROJECT_ROADMAP.md).
+Phase 0 COMPLETED. Phase 1 BLOCKED. Phases 2–11 each NOT_STARTED. Future milestones inherit NOT_STARTED until opened. See [roadmap](PROJECT_ROADMAP.md).
 
 | Milestone | Status | Work and evidence | Issue, response and next action |
 |---|---|---|---|
@@ -8,4 +8,17 @@ Phase 0 COMPLETED. Phases 1–11 each NOT_STARTED. Future milestones inherit NOT
 | 0.2 Research | VERIFIED | RESEARCH_REFERENCES.md. Web searches and document review of Transformer Engine, OCP MX and TensorRT. Checked E2M1 and E4M3 ranges and scale semantics. | Recipes vary. Freeze a deterministic local policy for modeling. |
 | 0.3 Architecture | VERIFIED | PROJECT_SPECIFICATION.md, ENGINEERING_DECISIONS.md and KNOWN_LIMITATIONS.md. Python integer bit_length check gave 48 and 56 bits for scaled block and total. | Mixing scales invalidates raw reduction. Apply both factors before addition. Validate in Phase 2. |
 | 0.4 Repository | VERIFIED | git init -b main project, mkdir -p and file writes for README, LICENSE, Makefile, .gitignore and working tree. git status confirmed new branch. | Protected root .git required nested working tree. Make unavailable. Use Python directly. |
-| 0.5 Tracking | COMPLETED | PROJECT_ROADMAP.md, PROGRESS.md and scripts/check_foundation.py. | python3 scripts/check_foundation.py passed 18 checks. git check-ignore matched five generated paths. No RTL tests applicable. Await owner approval for Phase 1. |
+| 0.5 Tracking | COMPLETED | PROJECT_ROADMAP.md, PROGRESS.md and scripts/check_foundation.py. | python3 scripts/check_foundation.py passed 18 checks. git check-ignore matched five generated paths. No RTL tests applicable. Owner approved Phase 1. |
+
+## Phase 1 · 2026-12-27
+
+| Milestone | Status | Files, commands and tests | Evidence, correction and next action |
+|---|---|---|---|
+| 1.1 Plan | IN_PROGRESS | environment/INSTALLATION_GUIDE.md, STORAGE_BUDGET.md, README.md, ENGINEERING_DECISIONS.md. Official docs, df, free, nproc, du, apt-cache policy and curl -I. | Nix selected. 29.87 GiB free. Both host probes failed DNS with curl exit 6. Need a network-enabled host, approval and actual closure estimate. |
+| 1.2 Development | BLOCKED | environment/requirements.txt and TOOL_VERSIONS.md. command -v, version probes and Python imports. | pip, ensurepip, compilers and simulators missing. Provision approved dependencies and resolve pins. |
+| 1.3 Flow | BLOCKED | TOOL_VERSIONS.md. find and PATH/cache checks. | No cached flow or PDK found. Host provisioning required for /nix and daemon. Verify SHA and tool versions after setup. |
+| 1.4 Automation | IN_PROGRESS | scripts/check_environment.sh, check_storage.sh, setup_environment.sh, run_smoke.sh. bash -n ×4, two plan runs, invalid setup and smoke modes, negative and excessive storage requests, dependency and simulator failure handling. | 4 syntax and 8 expected-exit checks passed. Replaced verbose planning import traceback with missing-bootstrap message. Environment verification itself exits 1. Retest positive paths after provisioning. |
+| 1.5 Counter | BLOCKED | environment/smoke/counter.v, tb_counter.sv, config.json. JSON parse and file reference passed. scripts/run_smoke.sh sim exited 1. | Missing iverilog. 0/262 comparisons executed. No downstream steps run. Resume with simulation. |
+| 1.6 Physical learning | IN_PROGRESS | physical_design/SMOKE_TEST.md. Documented inputs, controls, outputs and failure modes. | No run artifacts to inspect. Populate from successful flow and retain any failure reports. |
+
+Offline checks cover script behavior and configuration file presence only. No installation or privileged commands executed. Phase 2 remains closed.
