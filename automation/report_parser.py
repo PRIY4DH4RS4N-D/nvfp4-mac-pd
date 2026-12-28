@@ -50,7 +50,11 @@ def parse(run):
     latency=re.search(r'([.\d]+)\s+([.\d]+) latency\s+([.\d]+) skew',text)
     for i,name in enumerate(('min_latency','max_latency','skew'),1):
         add(name,float(latency[i]) if latency else None,'ns',clock)
-    grt=next(run.glob('*-openroad-repairdesignpostgrt/openroad-repairdesignpostgrt.log'),None) or next(base.glob('*-openroad-globalrouting/openroad-globalrouting.log'))
+    grt=next(run.glob('*-openroad-repairdesignpostgrt/openroad-repairdesignpostgrt.log'),None)
+    if Path('build',run.name+'.eco').exists():
+        grt=next(run.glob('*-openroad-repairantennas/1-diodeinsertion/diodeinsertion.log'))
+    if grt is None:
+        grt=next(base.glob('*-openroad-globalrouting/openroad-globalrouting.log'))
     totals=re.findall(r'^Total\s+\d+\s+\d+\s+([.\d]+)%\s+\d+\s*/\s*\d+\s*/\s*(\d+)',grt.read_text(),re.M)
     for i,(name,u) in enumerate([('routing_usage','%'),('routing_overflow','tracks')]):
         add(name,float(totals[-1][i]) if totals else None,u,grt)

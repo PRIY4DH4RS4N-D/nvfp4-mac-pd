@@ -1,18 +1,23 @@
-"""Produce a local HTML summary from the original scaled run, with no remote assets."""
+"""Produce a local HTML summary from a scaled run, with no remote assets."""
 import json
 import re
 import html
+import sys
 from pathlib import Path
 
 out=Path('results')
-info=json.loads((out/'processed/baseline_ppa.json').read_text())
+stem=sys.argv[1] if len(sys.argv)>1 else 'baseline_ppa'
+info=json.loads((out/'processed'/(stem+'.json')).read_text())
 run=Path(info['run'])
 metrics={k:r['value'] for k,r in info['metrics'].items()}
 sta=next(run.glob('*-openroad-stapostpnr'))
 power=Path('build',run.name+'.power').read_text()
 cells=next(run.glob('*-openroad-fillinsertion/openroad-fillinsertion.log')).read_text()
-grt=next(run.glob('*-openroad-globalrouting/openroad-globalrouting.log')).read_text()
-syn=json.loads(next(run.glob('*-yosys-synthesis/reports/stat.json')).read_text())
+grt=Path(info['metrics']['routing_usage']['source']).read_text()
+parent=Path('build',run.name+'.parent')
+base=Path(parent.read_text().strip()) if parent.exists() else run
+layout=run.name+'.png' if parent.exists() else 'scaled_klayout.png'
+syn=json.loads(next(base.glob('*-yosys-synthesis/reports/stat.json')).read_text())
 mapped=syn['modules']['\\nexus_fp4_top']['num_cells_by_type']
 stages=['K-axis input','16 parallel MACs','Shared scaler','16 signed sums','Host FP32 finish']
 def bars(title,data,unit):
@@ -49,9 +54,9 @@ code{text-align:right}summary{cursor:pointer}small{overflow-wrap:anywhere}
 </style><header><small>SKY130A &nbsp; / &nbsp; 4 × 4 &nbsp; / &nbsp; POST-ROUTE</small>
 <h1>NEXUS-FP4 scaled baseline</h1>''',
 f'''<small>{run.name} · {info["commit"][:10]} · 40 ns clock · 49 cycles per K=16 tile</small></header>
-<p class="warning">Open issues in this run &nbsp; • &nbsp; {metrics['antenna__violating__nets']} antenna nets, {metrics['design__max_slew_violation__count']} slew and {metrics['design__max_cap_violation__count']} capacitance violations. See the baseline report for repair experiments.</p>
+<p class="warning">Physical checks &nbsp; • &nbsp; {metrics['antenna__violating__nets']} antenna nets, {metrics['design__max_slew_violation__count']} slew and {metrics['design__max_cap_violation__count']} capacitance violations. See the run reports for all checks and reserved sign pins.</p>
 <section><h2>Conceptual data path</h2>{' &nbsp; → &nbsp; '.join(stages)}</section><main>''']
-for image,caption in [('floorplan_pdn.svg','Power grid · DEF supply stripes and standard-cell rails'),('placement.svg','Legalized DEF cell footprints · registers in gold'),('clock_tree.svg','CTS connectivity · straight links between cell origins, before routing'),('scaled_klayout.png','KLayout · final GDSII, 507.825 × 518.545 µm')]:
+for image,caption in [('floorplan_pdn.svg','Power grid · DEF supply stripes and standard-cell rails'),('placement.svg','Legalized DEF cell footprints · registers in gold'),('clock_tree.svg','CTS connectivity · straight links between cell origins, before routing'),(layout,'KLayout · final GDSII, 507.825 × 518.545 µm')]:
     parts.append(f'<figure><a href="figures/{image}"><img src="figures/{image}" alt="{caption}"></a><figcaption>{caption}</figcaption></figure>')
 parts.extend([bars('Setup slack by corner',slacks('max'),'ns'),bars('Hold slack by corner',slacks('min'),'ns'),
               bars('Global routing demand / capacity',layers,'%'),
@@ -60,4 +65,5 @@ parts.extend([bars('Setup slack by corner',slacks('max'),'ns'),bars('Hold slack 
               bars('Flat Yosys netlist · ten most common cells',
                    {k.split('__')[-1]:v for k,v in sorted(mapped.items(),key=lambda x:-x[1])[:10]},'cells'),
               '</main><section><h2>Evidence and units</h2>Bars scale to each panel maximum. The power trace covers 392 cycles of zero-delay gate simulation. Global layer demand is an average, not peak local congestion. Click each layout for its full view. <a href="processed/baseline_ppa.csv">CSV</a> · <a href="processed/baseline_ppa.json">JSON</a></section></html>'])
-(out/'scaled_baseline.html').write_text('\n'.join(parts))
+target='scaled_baseline' if stem=='baseline_ppa' else stem
+(out/(target+'.html')).write_text('\n'.join(parts).replace('processed/baseline_ppa.',f'processed/{stem}.'))

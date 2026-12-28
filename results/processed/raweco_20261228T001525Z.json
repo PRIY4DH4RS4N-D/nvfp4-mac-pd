@@ -241,14 +241,14 @@
       "source": "runs/raweco_20261228T001525Z/14-openroad-stapostpnr/nom_tt_025C_1v80/clock.rpt"
     },
     "routing_usage": {
-      "value": 19.77,
+      "value": 19.8,
       "unit": "%",
-      "source": "runs/raw_20261228T000710Z/38-openroad-globalrouting/openroad-globalrouting.log"
+      "source": "runs/raweco_20261228T001525Z/01-openroad-repairantennas/1-diodeinsertion/diodeinsertion.log"
     },
     "routing_overflow": {
       "value": 0.0,
       "unit": "tracks",
-      "source": "runs/raw_20261228T000710Z/38-openroad-globalrouting/openroad-globalrouting.log"
+      "source": "runs/raweco_20261228T001525Z/01-openroad-repairantennas/1-diodeinsertion/diodeinsertion.log"
     },
     "annotated_pins": {
       "value": 14236,

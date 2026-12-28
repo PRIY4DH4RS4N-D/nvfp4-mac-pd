@@ -2,7 +2,7 @@
 
 The original comparison point is **runs/scaled_20261227T182614Z** at commit **9a102e210b3fe2e591d4ec4f89f0a53d2b057f69**. The top is nexus_fp4_top. It includes both block-scale inputs, a shared scaler, 16 accumulators, transaction control and serial output. Excluded are input quantization, tensor factors, final binary32 conversion, memories, host and pads. This independently designed macro is an experimental baseline with physical exceptions.
 
-[Dashboard](../../results/scaled_baseline.html) · [CSV](../../results/processed/baseline_ppa.csv) · [JSON](../../results/processed/baseline_ppa.json) · [Corner data](../../results/signoff/scaled_20261227T182614Z/corners.csv) · [GDS checksum](../../results/signoff/scaled_20261227T182614Z/layout.sha256)
+[Dashboard](../../results/scaled_initial.html) · [CSV](../../results/processed/scaled_initial.csv) · [JSON](../../results/processed/scaled_initial.json) · [Corner data](../../results/signoff/scaled_20261227T182614Z/corners.csv) · [GDS checksum](../../results/signoff/scaled_20261227T182614Z/layout.sha256)
 
 ## Constraints and mapping
 
@@ -56,12 +56,12 @@ scripts/test_rtl.sh 4 4 | tee build/test4.log
 physical_design/scripts/run.sh scaled
 # Set RUN to the actual completed directory, e.g. runs/scaled_20261227T182614Z
 scripts/routed_power.sh "$RUN"
-.venv/bin/python automation/collect_metrics.py "$RUN" build/test4.log
+.venv/bin/python automation/collect_metrics.py "$RUN" build/test4.log results/processed/scaled_initial
 .venv/bin/python automation/physical_views.py "$RUN"
 QT_QPA_PLATFORM=offscreen klayout -b -r physical_design/scripts/render_layout.rb -rd file="$RUN/final/gds/nexus_fp4_top.gds" -rd output=results/figures/scaled_klayout.png
-.venv/bin/python automation/scaled_dashboard.py
+.venv/bin/python automation/scaled_dashboard.py scaled_initial
 .venv/bin/python automation/signoff.py "$RUN"
-.venv/bin/python automation/validate_metrics.py
+.venv/bin/python automation/validate_metrics.py results/processed/scaled_initial.json
 ```
 
 Exit 2 from the last checks means exceptions are present. Review actual signoff logs. Derived metrics are workload-specific. The first run configuration left detailed-router and KLayout thread counts at flow defaults. Subsequent trials set them explicitly. Multithreaded routes can vary.
