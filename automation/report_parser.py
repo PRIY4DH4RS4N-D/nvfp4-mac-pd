@@ -20,6 +20,7 @@ for check in ('setup','hold'):
 
 
 def parse(run):
+    top=json.loads((run/'resolved.json').read_text())['DESIGN_NAME']
     src=run/'final/metrics.json'
     data=json.loads(src.read_text())
     rows={}
@@ -34,7 +35,7 @@ def parse(run):
     parent=Path('build',run.name+'.parent')
     base=Path(parent.read_text().strip()) if parent.exists() else run
     syn=next(base.glob('*-yosys-synthesis/reports/stat.json'))
-    design=json.loads(syn.read_text())['modules']['\\nexus_fp4_top']
+    design=json.loads(syn.read_text())['modules']['\\'+top]
     add('synthesis_area',design.get('area'),'um2',syn)
     add('synthesis_cells',design.get('num_cells'),'count',syn)
     sta=next(run.glob('*-openroad-stapostpnr'))
@@ -55,7 +56,9 @@ def parse(run):
         add(name,float(totals[-1][i]) if totals else None,u,grt)
     activity=Path('build',run.name+'.power')
     sim=activity.with_suffix('.sim')
-    if activity.exists() and 'PASS 128 gate results in 392 cycles' in sim.read_text():
+    passed = ('PASS 4096 raw partial sums' if top=='fp4_mac_array'
+              else 'PASS 128 gate results in 392 cycles')
+    if activity.exists() and passed in sim.read_text():
         text=activity.read_text()
         count=re.search(r'Annotated (\d+) pin activities',text)
         add('annotated_pins',int(count[1]) if count else None,'pins',activity)

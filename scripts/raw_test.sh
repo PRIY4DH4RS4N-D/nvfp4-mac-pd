@@ -17,6 +17,7 @@ iverilog -g2012 -DFUNCTIONAL -DUNIT_DELAY= -s raw -o "$dir/sim" "${files[@]}" ve
 (cd "$dir"; vvp sim) | tee "$dir/test.log"
 grep -q '^PASS 4096' "$dir/test.log"
 if [[ $# == 1 ]]; then
+    cp "$dir/test.log" "build/$(basename "$1").sim"
     export TRACE="$dir/raw.vcd"
     sta -no_init -exit physical_design/scripts/raw_power.tcl 2>&1 | tee "build/$(basename "$1").power"
 fi
