@@ -1,0 +1,349 @@
+{
+  "run": "runs/raw_20261228T000710Z",
+  "commit": "2ec662b185b09d7ebb580ffdab7b91e6fd47fdff",
+  "flow_status": "final views saved",
+  "versions": "# Phase 1 inventory \u00b7 2026-12-27\n\n| Component | Observation | Intended provenance |\n|---|---|---|\n| Git | 2.34.1 | Ubuntu host |\n| Python | 3.10.12, project venv and pip verified | Host with matching venv support |\n| Tcl | 8.6.12 | Host, recheck inside shell |\n| GCC, G++, Make | GCC 13.2.0, G++ present, Make 4.4.1 | Nix build inputs |\n| Nix | 2.36.1 (Determinate 3.26.0) | OpenLane Linux installation guide |\n| OpenLane | v2.3.10 | 2.3.10 at b89f7866fd3d19da470220baf89d0e7804962941 |\n| Yosys, OpenROAD, OpenSTA | 0.46 (e97731b9), edf00dff99f6c40d67a30c0e22a8191c5d2ed9d6, 2.6.0 | OpenLane distribution |\n| Verilator, Icarus, vvp | 5.018, 12.0, simulation passed | OpenLane distribution |\n| Magic, Netgen, KLayout | executables present, versions pending | OpenLane distribution |\n| SKY130A, sky130_fd_sc_hd | verified Volare link and HD views | Required open_pdks 0fe599b2afb6708d281543108caf8310912f54af from openlane/open_pdks_rev |\n| Cocotb, NumPy, pytest | 1.9.2, 1.26.4, 8.3.5 imported | Direct pins in requirements.txt |\n\nRecheck in the actual run shell. Capture executable paths, Git HEAD, Nix version and store paths, OpenLane version, Volare active revision and resolved PDK path, simulator versions, tool banners from run logs, and the verification venv pip freeze. No proposed pin counts as an observed installation.\n",
+  "scope": "4x4 raw, K=16, continuous take, parallel partial outputs",
+  "activity": "OpenSTA gate VCD seed 420, sixteen blocks, 256 cycles, nominal RC TT 25 C 1.80 V, 2 ops per MAC",
+  "config": {
+    "PDK": "sky130A",
+    "STD_CELL_LIBRARY": "sky130_fd_sc_hd",
+    "CLOCK_PERIOD": 40,
+    "FP_CORE_UTIL": 35,
+    "PL_TARGET_DENSITY_PCT": 45,
+    "SYNTH_STRATEGY": "AREA 0"
+  },
+  "missing": [],
+  "metrics": {
+    "design__die__area": {
+      "value": 117206,
+      "unit": "um2",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "design__core__area": {
+      "value": 105416,
+      "unit": "um2",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "design__instance__area__stdcell": {
+      "value": 35172.5,
+      "unit": "um2",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "design__instance__utilization": {
+      "value": 0.333654,
+      "unit": "ratio",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "design__instance__count__stdcell": {
+      "value": 5532,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "route__wirelength": {
+      "value": 106231,
+      "unit": "um",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "route__vias": {
+      "value": 27342,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "route__drc_errors": {
+      "value": 0,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "magic__drc_error__count": {
+      "value": 0,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "klayout__drc_error__count": {
+      "value": 0,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "design__lvs_error__count": {
+      "value": 0,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "antenna__violating__nets": {
+      "value": 3,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "design__disconnected_pin__count": {
+      "value": 0,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "design__power_grid_violation__count": {
+      "value": 0,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "design__max_slew_violation__count": {
+      "value": 0,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "design__max_cap_violation__count": {
+      "value": 0,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "design__max_fanout_violation__count": {
+      "value": 0,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "timing__setup__ws": {
+      "value": 21.247306737643967,
+      "unit": "ns",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "timing__setup__tns": {
+      "value": 0,
+      "unit": "ns",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "timing__setup_vio__count": {
+      "value": 0,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "timing__hold__ws": {
+      "value": 0.08141210158674189,
+      "unit": "ns",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "timing__hold__tns": {
+      "value": 0,
+      "unit": "ns",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "timing__hold_vio__count": {
+      "value": 0,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "design__instance__count__class:inverter": {
+      "value": 55,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "design__instance__count__class:sequential_cell": {
+      "value": 208,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "design__instance__count__class:multi_input_combinational_cell": {
+      "value": 3298,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "design__instance__count__class:fill_cell": {
+      "value": 8201,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "design__instance__count__class:tap_cell": {
+      "value": 1512,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "design__instance__count__class:timing_repair_buffer": {
+      "value": 367,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "design__instance__count__class:clock_buffer": {
+      "value": 66,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "design__instance__count__class:clock_inverter": {
+      "value": 23,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "design__instance__count__class:antenna_cell": {
+      "value": 3,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "synthesis_area": {
+      "value": 37195.6736,
+      "unit": "um2",
+      "source": "runs/raw_20261228T000710Z/06-yosys-synthesis/reports/stat.json"
+    },
+    "synthesis_cells": {
+      "value": 3561,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/06-yosys-synthesis/reports/stat.json"
+    },
+    "total_internal": {
+      "value": 0.0007891707,
+      "unit": "W",
+      "source": "runs/raw_20261228T000710Z/55-openroad-stapostpnr/nom_tt_025C_1v80/power.rpt"
+    },
+    "total_switching": {
+      "value": 0.0005826645,
+      "unit": "W",
+      "source": "runs/raw_20261228T000710Z/55-openroad-stapostpnr/nom_tt_025C_1v80/power.rpt"
+    },
+    "total_leakage": {
+      "value": 2.59646e-08,
+      "unit": "W",
+      "source": "runs/raw_20261228T000710Z/55-openroad-stapostpnr/nom_tt_025C_1v80/power.rpt"
+    },
+    "total_total": {
+      "value": 0.001371861,
+      "unit": "W",
+      "source": "runs/raw_20261228T000710Z/55-openroad-stapostpnr/nom_tt_025C_1v80/power.rpt"
+    },
+    "clock_internal": {
+      "value": 0.0002035154,
+      "unit": "W",
+      "source": "runs/raw_20261228T000710Z/55-openroad-stapostpnr/nom_tt_025C_1v80/power.rpt"
+    },
+    "clock_switching": {
+      "value": 0.0001213797,
+      "unit": "W",
+      "source": "runs/raw_20261228T000710Z/55-openroad-stapostpnr/nom_tt_025C_1v80/power.rpt"
+    },
+    "clock_leakage": {
+      "value": 1.019302e-08,
+      "unit": "W",
+      "source": "runs/raw_20261228T000710Z/55-openroad-stapostpnr/nom_tt_025C_1v80/power.rpt"
+    },
+    "clock_total": {
+      "value": 0.0003249053,
+      "unit": "W",
+      "source": "runs/raw_20261228T000710Z/55-openroad-stapostpnr/nom_tt_025C_1v80/power.rpt"
+    },
+    "min_latency": {
+      "value": 0.417145,
+      "unit": "ns",
+      "source": "runs/raw_20261228T000710Z/55-openroad-stapostpnr/nom_tt_025C_1v80/clock.rpt"
+    },
+    "max_latency": {
+      "value": 0.597767,
+      "unit": "ns",
+      "source": "runs/raw_20261228T000710Z/55-openroad-stapostpnr/nom_tt_025C_1v80/clock.rpt"
+    },
+    "skew": {
+      "value": 0.180622,
+      "unit": "ns",
+      "source": "runs/raw_20261228T000710Z/55-openroad-stapostpnr/nom_tt_025C_1v80/clock.rpt"
+    },
+    "routing_usage": {
+      "value": 19.77,
+      "unit": "%",
+      "source": "runs/raw_20261228T000710Z/40-openroad-repairdesignpostgrt/openroad-repairdesignpostgrt.log"
+    },
+    "routing_overflow": {
+      "value": 0.0,
+      "unit": "tracks",
+      "source": "runs/raw_20261228T000710Z/40-openroad-repairdesignpostgrt/openroad-repairdesignpostgrt.log"
+    },
+    "annotated_pins": {
+      "value": 14141,
+      "unit": "pins",
+      "source": "build/raw_20261228T000710Z.power"
+    },
+    "vcd_clock_internal": {
+      "value": 0.000203515432,
+      "unit": "W",
+      "source": "build/raw_20261228T000710Z.power"
+    },
+    "vcd_clock_switching": {
+      "value": 0.00012137973,
+      "unit": "W",
+      "source": "build/raw_20261228T000710Z.power"
+    },
+    "vcd_clock_leakage": {
+      "value": 1.01930189e-08,
+      "unit": "W",
+      "source": "build/raw_20261228T000710Z.power"
+    },
+    "vcd_clock_total": {
+      "value": 0.000324905355,
+      "unit": "W",
+      "source": "build/raw_20261228T000710Z.power"
+    },
+    "vcd_total_internal": {
+      "value": 0.000813426974,
+      "unit": "W",
+      "source": "build/raw_20261228T000710Z.power"
+    },
+    "vcd_total_switching": {
+      "value": 0.000686303305,
+      "unit": "W",
+      "source": "build/raw_20261228T000710Z.power"
+    },
+    "vcd_total_leakage": {
+      "value": 2.50373446e-08,
+      "unit": "W",
+      "source": "build/raw_20261228T000710Z.power"
+    },
+    "vcd_total_total": {
+      "value": 0.00149975531,
+      "unit": "W",
+      "source": "build/raw_20261228T000710Z.power"
+    },
+    "design__critical_disconnected_pin__count": {
+      "value": 0,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "antenna__violating__pins": {
+      "value": 3,
+      "unit": "count",
+      "source": "runs/raw_20261228T000710Z/final/metrics.json"
+    },
+    "target_period": {
+      "value": 40,
+      "unit": "ns",
+      "source": "runs/raw_20261228T000710Z/resolved.json, build/raw_20261228T000710Z.sim, runs/raw_20261228T000710Z/final/metrics.json, build/raw_20261228T000710Z.power"
+    },
+    "target_frequency": {
+      "value": 25.0,
+      "unit": "MHz",
+      "source": "runs/raw_20261228T000710Z/resolved.json, build/raw_20261228T000710Z.sim, runs/raw_20261228T000710Z/final/metrics.json, build/raw_20261228T000710Z.power"
+    },
+    "cycles": {
+      "value": 16,
+      "unit": "cycles",
+      "source": "runs/raw_20261228T000710Z/resolved.json, build/raw_20261228T000710Z.sim, runs/raw_20261228T000710Z/final/metrics.json, build/raw_20261228T000710Z.power"
+    },
+    "sustained_mac_rate": {
+      "value": 400000000.0,
+      "unit": "MAC/s",
+      "source": "runs/raw_20261228T000710Z/resolved.json, build/raw_20261228T000710Z.sim, runs/raw_20261228T000710Z/final/metrics.json, build/raw_20261228T000710Z.power"
+    },
+    "operations": {
+      "value": 800000000.0,
+      "unit": "op/s",
+      "source": "runs/raw_20261228T000710Z/resolved.json, build/raw_20261228T000710Z.sim, runs/raw_20261228T000710Z/final/metrics.json, build/raw_20261228T000710Z.power"
+    },
+    "energy_per_mac": {
+      "value": 3.749388275,
+      "unit": "pJ/MAC",
+      "source": "runs/raw_20261228T000710Z/resolved.json, build/raw_20261228T000710Z.sim, runs/raw_20261228T000710Z/final/metrics.json, build/raw_20261228T000710Z.power"
+    },
+    "throughput_density": {
+      "value": 3412794566.8310494,
+      "unit": "MAC/s/mm2",
+      "source": "runs/raw_20261228T000710Z/resolved.json, build/raw_20261228T000710Z.sim, runs/raw_20261228T000710Z/final/metrics.json, build/raw_20261228T000710Z.power"
+    },
+    "efficiency": {
+      "value": 266710174208.35135,
+      "unit": "MAC/s/W",
+      "source": "runs/raw_20261228T000710Z/resolved.json, build/raw_20261228T000710Z.sim, runs/raw_20261228T000710Z/final/metrics.json, build/raw_20261228T000710Z.power"
+    }
+  }
+}
