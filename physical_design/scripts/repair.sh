@@ -12,6 +12,6 @@ echo "$1" > "build/$tag.parent"
 openlane --manual-pdk --pdk sky130A --scl sky130_fd_sc_hd -j 2 --run-tag "$tag" \
   --design-dir "$PWD" --from OpenROAD.RepairDesignPostGRT \
   --with-initial-state "$1"/38-openroad-globalrouting/state_out.json \
-  -c RUN_POST_GRT_DESIGN_REPAIR=true -c RSZ_CORNERS='["max_ss_100C_1v60","min_ff_n40C_1v95","nom_tt_025C_1v80"]' \
-  -c GRT_DESIGN_REPAIR_MAX_SLEW_PCT=30 -c GRT_DESIGN_REPAIR_MAX_CAP_PCT=30 \
-  -c KLAYOUT_DRC_THREADS=2 -c DRT_THREADS=2 physical_design/configs/baseline.json 2>&1 | tee "build/$tag.log"
+  -c RUN_POST_GRT_DESIGN_REPAIR=true -c RSZ_CORNERS=max_ss_100C_1v60 -c GRT_ANTENNA_MARGIN=50 -c GRT_ANTENNA_ITERS=6 \
+  -c GRT_DESIGN_REPAIR_MAX_SLEW_PCT=40 -c GRT_DESIGN_REPAIR_MAX_CAP_PCT=40 \
+  -c KLAYOUT_DRC_THREADS=4 -c DRT_THREADS=4 physical_design/configs/baseline.json 2>&1 | tee "build/$tag.log"
