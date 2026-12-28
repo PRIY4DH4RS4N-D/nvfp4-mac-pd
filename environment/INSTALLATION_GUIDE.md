@@ -1,10 +1,12 @@
-# Phase 1 installation plan · partial provisioning
+# OpenLane 2 host environment
 
-Run commands from the project Git root. Nix, the source checkout and Python venv are present. Resume with `scripts/setup_environment.sh estimate` from the Git root. The script loads the daemon profile automatically. The current execution shell cannot resolve GitHub or the installer domain and lacks access to create /nix or configure a daemon. Use an approved network-enabled Ubuntu host session for provisioning. Never commit tool trees or caches.
+## Re-enter the installed environment
+
+From the Git root run `scripts/setup_environment.sh shell 1` for the already cached shell, then `cd "$NEXUS_ROOT"` and `scripts/regression.sh`. For a new installation follow the sizing and bootstrap instructions below. The verification Python is .venv/bin/python, distinct from the tool distribution's interpreter. Use requirements.lock for the exact CPython 3.10 package set. Set NEXUS_PDK_REV from tools/openlane2/openlane/open_pdks_rev for a standalone environment check. The physical scripts set this value themselves.
 
 ## Selection and limits
 
-[OpenLane installation overview](https://openlane2.readthedocs.io/en/stable/getting_started/installation_overview.html) recommends Nix. It exposes pinned tools in a shell without container path mapping. Docker would need a new daemon, image storage and bind mounts here. Neither is installed. Choose only Nix. Check the [upstream release history](https://github.com/chipfoundry/openlane2/blob/main/Changelog.md) for 2.3.10 and verify the release tag before fetching. Record the commit and locked dependencies before use.
+[OpenLane installation overview](https://openlane2.readthedocs.io/en/stable/getting_started/installation_overview.html) recommends Nix. It exposes pinned tools in a shell without container path mapping. Docker would need a new daemon, image storage and bind mounts here. The project uses Nix only. Check the [upstream release history](https://github.com/chipfoundry/openlane2/blob/main/Changelog.md) for 2.3.10 and verify the release tag before fetching. Record the commit and locked dependencies before use.
 
 [Linux instructions](https://openlane2.readthedocs.io/en/stable/getting_started/common/nix_installation/installation_linux.html) list 8 GiB minimum and 16 GiB recommended. The host reports 15 GiB total and about 9.1 GiB available. Plan a provisional 4–6 GiB working allowance for the small smoke run, one flow, two workers and one Nix build job. This is a budget, not a peak RSS measurement. Monitor free -h and process RSS. Stop to review if swapping or unexpected source builds occur.
 
@@ -23,4 +25,4 @@ Setup defaults to an offline plan. The python and shell actions may download sof
 
 ## Host bootstrap shortcut
 
-From the project root on a network-enabled Ubuntu host, run `./scripts/bootstrap_host.sh` as the regular user. This implements the initial provisioning steps above, including tag verification, isolated Python dependencies and the official Nix installer with the OpenLane cache. Review installer prompts. Existing Nix installations are preserved and must already have cache access. After a new Nix installation open a new terminal and rerun from the same directory. The last step writes the Nix dry-run output to build/nix-plan.* for size review. No flow or PDK installation is claimed by this step. Host installation succeeded. The dependency estimate needs access to api.flakehub.com.
+From the project root on a network-enabled Ubuntu host, run `./scripts/bootstrap_host.sh` as the regular user. This implements the initial provisioning steps above, including tag verification, isolated Python dependencies and the official Nix installer with the OpenLane cache. Review installer prompts. Existing Nix installations are preserved and must already have cache access. After a new Nix installation open a new terminal and rerun from the same directory. The last step writes the Nix dry-run output to build/nix-plan.* for size review. The bootstrap itself stops before the flow download. Provisioning was completed on the connected Ubuntu host. The dependency estimate needs access to api.flakehub.com.

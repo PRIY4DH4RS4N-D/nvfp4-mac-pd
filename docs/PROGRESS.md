@@ -1,6 +1,6 @@
 # Progress · 2026-12-27
 
-Phase 0 COMPLETED. Phase 1 BLOCKED. Phases 2–11 each NOT_STARTED. Future milestones inherit NOT_STARTED until opened. See [roadmap](PROJECT_ROADMAP.md).
+Phases 0–3 COMPLETED. Phase 4 IN_PROGRESS. Phases 5–11 each NOT_STARTED. Future milestones inherit NOT_STARTED until opened. See [roadmap](PROJECT_ROADMAP.md).
 
 | Milestone | Status | Work and evidence | Issue, response and next action |
 |---|---|---|---|
@@ -50,3 +50,5 @@ Phase 3 COMPLETED. 3.1–3.5 rtl/arithmetic and rtl/baseline implement combinati
 4.1–4.4 VERIFIED. See architecture/IMPLEMENTATION.md and verification/ARRAY.md. Array RTL, control, block scaler and host interface passed the square and rectangular regressions, scale sweep, raw partial-sum test and 96 end-to-end checks. No hardware FP32 finish. 4.5–4.11 VERIFIED for runs/scaled_20261227T182614Z. Verilator and Yosys passed. After fixing a list wildcard, physical_design/scripts/run.sh completed a 40 ns SKY130A run. OpenLane -j 2 did not cap all internal threads. Initial routing and KLayout used 18. Subsequent variants explicitly set separate thread limits.
 
 4.12 IN_PROGRESS. Original setup, hold, routing DRC, Magic/KLayout DRC and LVS passed. Three antenna nets and slow-corner electrical issues remain. First repair passed malformed list syntax to the CLI. Preserve that attempt separately. Next repair explicitly selected max_ss_100C_1v60. 4.13–4.15 original baseline extracted with scripts/routed_power.sh, automation/collect_metrics.py, automation/physical_views.py and automation/scaled_dashboard.py. Initial validate_metrics.py exit 2 preserved physical exceptions after 66 data fields passed checks. Additional raw target and repair runs overlap in the shared workspace. Monitor RAM and disk before further work.
+
+Phase 4 regression rerun. scripts/regression.sh passed in build/regression.ORCDfPe9. This includes 18 foundation checks, 262 counter checks, 530 Python tests, the MAC test, nine array shapes, 16,129 distinct scale pairs, 4,096 raw partial sums, the host round trip, lint, both Yosys hierarchy checks and the two limited SAT proofs. Python dependency freeze in environment/requirements.lock. The first slow-corner repair reduced worst slew and capacitance counts to one each and had two remaining routed met1 antenna nets. The next trial uses 55% electrical and 75% antenna margin from the same global-route checkpoint.
