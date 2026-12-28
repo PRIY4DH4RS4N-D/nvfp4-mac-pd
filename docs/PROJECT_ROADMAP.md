@@ -1,6 +1,6 @@
 # Research roadmap
 
-Every transition requires evidence in the progress log and separate owner approval. Current authorization covers Phase 0 only.
+Record evidence for every transition in the progress log. Owner authorization extends through Phase 4. Stop before Phase 5.
 
 | Phase | Objective | Exit evidence |
 |---|---|---|
