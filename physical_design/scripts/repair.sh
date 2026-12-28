@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Replay post-global-routing stages using routed parasitics and slow libraries.
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+export NEXUS_PDK_REV=0fe599b2afb6708d281543108caf8310912f54af
+export PDK_ROOT=${PDK_ROOT:-$HOME/.volare} OMP_NUM_THREADS=2 QT_QPA_PLATFORM=offscreen
+scripts/check_environment.sh
+scripts/check_storage.sh 5
+tag=repair_$(date -u +%Y%m%dT%H%M%SZ)
+git rev-parse HEAD > "build/$tag.commit"
+echo "$1" > "build/$tag.parent"
+openlane --manual-pdk --pdk sky130A --scl sky130_fd_sc_hd -j 2 --run-tag "$tag" \
+  --design-dir "$PWD" --from OpenROAD.RepairDesignPostGRT \
+  --with-initial-state "$1"/38-openroad-globalrouting/state_out.json \
+  -c RUN_POST_GRT_DESIGN_REPAIR=true -c RSZ_CORNERS='["max_ss_100C_1v60","min_ff_n40C_1v95","nom_tt_025C_1v80"]' \
+  -c GRT_DESIGN_REPAIR_MAX_SLEW_PCT=30 -c GRT_DESIGN_REPAIR_MAX_CAP_PCT=30 \
+  -c KLAYOUT_DRC_THREADS=2 -c DRT_THREADS=2 physical_design/configs/baseline.json 2>&1 | tee "build/$tag.log"
