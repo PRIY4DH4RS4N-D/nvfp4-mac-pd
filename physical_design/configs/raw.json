@@ -1,0 +1,27 @@
+{
+    "DESIGN_NAME": "fp4_mac_array",
+    "VERILOG_FILES": [
+        "dir::rtl/arithmetic/fp4_decoder.sv",
+        "dir::rtl/baseline/fp4_multiplier_baseline.sv",
+        "dir::rtl/array/fp4_pe.sv",
+        "dir::rtl/array/fp4_mac_array.sv"
+    ],
+    "CLOCK_PORT": "clk",
+    "CLOCK_PERIOD": 40,
+    "PNR_SDC_FILE": "dir::constraints/baseline.sdc",
+    "SIGNOFF_SDC_FILE": "dir::constraints/baseline.sdc",
+    "FP_CORE_UTIL": 35,
+    "FP_ASPECT_RATIO": 1,
+    "PL_TARGET_DENSITY_PCT": 45,
+    "SYNTH_STRATEGY": "AREA 0",
+    "RUN_POST_GRT_DESIGN_REPAIR": true,
+    "RSZ_CORNERS": [
+        "max_ss_100C_1v60",
+        "min_ff_n40C_1v95",
+        "nom_tt_025C_1v80"
+    ],
+    "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 30,
+    "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 30,
+    "KLAYOUT_DRC_THREADS": 2,
+    "DRT_THREADS": 2
+}

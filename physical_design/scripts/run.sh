@@ -8,6 +8,11 @@ export QT_QPA_PLATFORM=offscreen
 scripts/check_environment.sh
 scripts/check_storage.sh 5
 mkdir -p build
-tag=scaled_$(date -u +%Y%m%dT%H%M%SZ)
+case ${1:-scaled} in
+    scaled) config=baseline ;;
+    raw) config=raw ;;
+    *) exit 2 ;;
+esac
+tag=${1:-scaled}_$(date -u +%Y%m%dT%H%M%SZ)
 git rev-parse HEAD > "build/$tag.commit"
-openlane --manual-pdk --pdk sky130A --scl sky130_fd_sc_hd -j 2 --run-tag "$tag" --design-dir "$PWD" physical_design/configs/baseline.json 2>&1 | tee "build/$tag.log"
+openlane --manual-pdk --pdk sky130A --scl sky130_fd_sc_hd -j 2 --run-tag "$tag" --design-dir "$PWD" "physical_design/configs/$config.json" 2>&1 | tee "build/$tag.log"
