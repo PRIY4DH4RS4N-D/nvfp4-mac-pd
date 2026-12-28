@@ -1,0 +1,4 @@
+build/activity.YIxV2TzO
+VCD info: dumpfile activity.vcd opened for output.
+PASS 128 gate results in 392 cycles
+verification/testbench/activity.sv:41: $finish called at 15760000 (1ps)
