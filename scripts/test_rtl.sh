@@ -10,7 +10,7 @@ dir=build/mac
 flags=()
 export RANDOM_SEED=417
 if [[ $# == 2 ]]; then
-    export TOPLEVEL=nexus_fp4_top MODULE=verification.testbench.test_array RANDOM_SEED=418
+    export TOPLEVEL=nexus_fp4_top MODULE=${ARRAY_TEST:-verification.testbench.test_array} RANDOM_SEED=418
     files+=(rtl/array/*.sv)
     dir=build/array-$1-$2
     flags=(-P"$TOPLEVEL.M=$1" -P"$TOPLEVEL.N=$2")
