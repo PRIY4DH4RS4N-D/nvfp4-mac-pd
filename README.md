@@ -1,5 +1,6 @@
 # NEXUS-FP4
 
+GitHub repository: [nvfp4-mac-pd](https://github.com/PRIY4DH4RS4N-D/nvfp4-mac-pd)
 **Physical Design-Aware PPA Optimization of a Blackwell-Inspired NVFP4 Tensor Accelerator Using Open-Source EDA Tools**
 
 Independent SKY130 research design. Two physical targets expose the cost of exact E2M1 dot products and the additional logic for block scaling and serial output. No NVIDIA implementation details are assumed.
