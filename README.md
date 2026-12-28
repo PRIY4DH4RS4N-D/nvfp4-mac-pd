@@ -7,6 +7,7 @@ Independent SKY130 research design. Two physical targets expose the cost of exac
 Start with the [design contract](docs/PROJECT_SPECIFICATION.md) and [public sources](docs/RESEARCH_REFERENCES.md). See the [roadmap](docs/PROJECT_ROADMAP.md), [decisions](docs/ENGINEERING_DECISIONS.md), [progress](docs/PROGRESS.md) and [limitations](docs/KNOWN_LIMITATIONS.md).
 
 ## Results and reproduction
+Phases 0–4 are complete. See the [Phase 4 layout handoff](docs/physical_design/PHASE4_PACKAGE.md) for both final SKY130 designs, verified PPA, the local ZIP and its checksum.
 
 The [scaled baseline record](docs/physical_design/SCALED_BASELINE.md) covers the first SKY130 route, including open antenna and electrical issues. See the [physical dashboard](results/scaled_baseline.html), [implementation notes](docs/architecture/IMPLEMENTATION.md), [array tests](docs/verification/ARRAY.md) and [counter smoke test](docs/physical_design/SMOKE_TEST.md). The first design is an experimental macro. Tensor quantization and the final FP32 factors run on the host.
 

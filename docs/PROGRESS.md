@@ -1,6 +1,6 @@
 # Progress · 2026-12-27
 
-Phases 0–3 COMPLETED. Phase 4 IN_PROGRESS. Phases 5–11 each NOT_STARTED. Future milestones inherit NOT_STARTED until opened. See [roadmap](PROJECT_ROADMAP.md).
+Phases 0–4 COMPLETED for the research baseline. Phases 5–11 each NOT_STARTED. Future milestones inherit NOT_STARTED until opened. See [roadmap](PROJECT_ROADMAP.md).
 
 | Milestone | Status | Work and evidence | Issue, response and next action |
 |---|---|---|---|
@@ -52,3 +52,7 @@ Phase 3 COMPLETED. 3.1–3.5 rtl/arithmetic and rtl/baseline implement combinati
 4.12 IN_PROGRESS. Original setup, hold, routing DRC, Magic/KLayout DRC and LVS passed. Three antenna nets and slow-corner electrical issues remain. First repair passed malformed list syntax to the CLI. Preserve that attempt separately. Next repair explicitly selected max_ss_100C_1v60. 4.13–4.15 original baseline extracted with scripts/routed_power.sh, automation/collect_metrics.py, automation/physical_views.py and automation/scaled_dashboard.py. Initial validate_metrics.py exit 2 preserved physical exceptions after 66 data fields passed checks. Additional raw target and repair runs overlap in the shared workspace. Monitor RAM and disk before further work.
 
 Phase 4 regression rerun. scripts/regression.sh passed in build/regression.ORCDfPe9. This includes 18 foundation checks, 262 counter checks, 530 Python tests, the MAC test, nine array shapes, 16,129 distinct scale pairs, 4,096 raw partial sums, the host round trip, lint, both Yosys hierarchy checks and the two limited SAT proofs. Python dependency freeze in environment/requirements.lock. The first slow-corner repair reduced worst slew and capacitance counts to one each and had two remaining routed met1 antenna nets. The next trial uses 55% electrical and 75% antenna margin from the same global-route checkpoint.
+
+### Phase 4 final audit · 2026-12-27
+
+4.12–4.15 VERIFIED. The [layout handoff](physical_design/PHASE4_PACKAGE.md) records the selected routes and their limits. The [raw repair](physical_design/RAW_ARRAY.md) and [scaled repair](physical_design/SCALED_REPAIR.md) retained the original clock and I/O constraints. Both final GDS files matched their checksums, passed nine-corner STA, electrical, antenna, routing and layout checks, and matched uniquely in Netgen. Functional netlist replay passed 4,096 raw and 128 scaled outputs. The generic validator flags eight unloaded sign inputs on the scaled macro. The independent audit verified those exact reserved names and zero critical disconnections. No other physical exceptions were returned by automation/audit_run.py. Checked all 62 SHA-256 entries in the local archive. Approximately 16 GiB free. No Phase 5 work authorized or started.
