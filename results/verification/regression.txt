@@ -1,0 +1,415 @@
+/nix/store/mr66md3xwqj6f2a2ahxq4ny63sl6hjwa-devshell-dir/bin/git
+/nix/store/mr66md3xwqj6f2a2ahxq4ny63sl6hjwa-devshell-dir/bin/python3
+/nix/store/cdzpn0rdq810aknww3w9fy3wmw9ixr66-gnumake-4.4.1/bin/make
+/nix/store/9bv7dcvmfcjnmg5mnqwqlq2wxfn8d7yi-gcc-wrapper-13.2.0/bin/gcc
+/nix/store/9bv7dcvmfcjnmg5mnqwqlq2wxfn8d7yi-gcc-wrapper-13.2.0/bin/g++
+/nix/store/mr66md3xwqj6f2a2ahxq4ny63sl6hjwa-devshell-dir/bin/tclsh
+/nix/var/nix/profiles/default/bin/nix-shell
+/nix/store/mr66md3xwqj6f2a2ahxq4ny63sl6hjwa-devshell-dir/bin/openlane
+/nix/store/mr66md3xwqj6f2a2ahxq4ny63sl6hjwa-devshell-dir/bin/yosys
+/nix/store/mr66md3xwqj6f2a2ahxq4ny63sl6hjwa-devshell-dir/bin/openroad
+/nix/store/mr66md3xwqj6f2a2ahxq4ny63sl6hjwa-devshell-dir/bin/sta
+/nix/store/mr66md3xwqj6f2a2ahxq4ny63sl6hjwa-devshell-dir/bin/verilator
+/nix/store/mr66md3xwqj6f2a2ahxq4ny63sl6hjwa-devshell-dir/bin/iverilog
+/nix/store/mr66md3xwqj6f2a2ahxq4ny63sl6hjwa-devshell-dir/bin/vvp
+/nix/store/mr66md3xwqj6f2a2ahxq4ny63sl6hjwa-devshell-dir/bin/klayout
+/nix/store/mr66md3xwqj6f2a2ahxq4ny63sl6hjwa-devshell-dir/bin/magic
+/nix/store/mr66md3xwqj6f2a2ahxq4ny63sl6hjwa-devshell-dir/bin/netgen
+cocotb 1.9.2
+numpy 1.26.4
+pytest 8.3.5
+PDK path: /home/pd/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A
+OpenLane v2.3.10
+
+Copyright ©2020-2023 Efabless Corporation and other contributors.
+
+Available under the Apache License, version 2. Included with the source code,
+but you can also get a copy at https://www.apache.org/licenses/LICENSE-2.0
+
+Included tools and utilities may be distributed under stricter licenses.
+Prerequisites present. Simulation and physical checks still required.
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p5   46G   26G   19G  59% /home/pd/NEXUS-FP4
+/dev/nvme0n1p5   46G   26G   19G  59% /tmp
+/dev/nvme0n1p5   46G   26G   19G  59% /
+/dev/nvme0n1p5   46G   26G   19G  59% /
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       6.1Gi       1.0Gi       1.6Gi       8.1Gi       7.2Gi
+Swap:          2.0Gi       105Mi       1.9Gi
+330M	/home/pd/.cache
+2.1G	/home/pd/.volare
+6.2G	/nix/store
+23M	tools
+111M	.venv
+55M	environment/smoke/runs
+Space check passed for 1 GiB incremental demand plus 8 GiB reserve
+Reports in build/regression.ORCDfPe9
+PASS tracking files
+PASS README.md
+PASS docs/PROJECT_ROADMAP.md
+PASS docs/PROJECT_SPECIFICATION.md
+PASS docs/RESEARCH_REFERENCES.md
+PASS docs/ENGINEERING_DECISIONS.md
+PASS docs/PROGRESS.md
+PASS docs/KNOWN_LIMITATIONS.md
+PASS environment/SYSTEM_AUDIT.md
+PASS environment/STORAGE_BUDGET.md
+PASS ordered roadmap
+PASS unsigned scale
+PASS decode +/-12 in 5 signed bits
+PASS product +/-144 in 9 signed bits
+PASS raw block +/-2304 in 13 signed bits
+PASS uniform sum +/-589824 in 21 signed bits
+PASS scaled block +/-121221156962304 in 48 signed bits
+PASS scaled tile entry +/-31032616182349824 in 56 signed bits
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p5   46G   26G   19G  59% /home/pd/NEXUS-FP4
+/dev/nvme0n1p5   46G   26G   19G  59% /tmp
+/dev/nvme0n1p5   46G   26G   19G  59% /
+/dev/nvme0n1p5   46G   26G   19G  59% /
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       5.8Gi       1.3Gi       1.6Gi       8.2Gi       7.5Gi
+Swap:          2.0Gi       105Mi       1.9Gi
+330M	/home/pd/.cache
+2.1G	/home/pd/.volare
+6.2G	/nix/store
+23M	tools
+111M	.venv
+55M	environment/smoke/runs
+Space check passed for 1 GiB incremental demand plus 8 GiB reserve
+/nix/store/mr66md3xwqj6f2a2ahxq4ny63sl6hjwa-devshell-dir/bin/iverilog
+/nix/store/mr66md3xwqj6f2a2ahxq4ny63sl6hjwa-devshell-dir/bin/vvp
+Simulation artifacts in build/counter.6Yivyxfe
+PASS 262 counter checks
+environment/smoke/tb_counter.sv:34: $finish called at 5251000 (1ps)
+........................................................................ [ 13%]
+........................................................................ [ 27%]
+........................................................................ [ 40%]
+........................................................................ [ 54%]
+........................................................................ [ 67%]
+........................................................................ [ 81%]
+........................................................................ [ 95%]
+..........................                                               [100%]
+530 passed in 0.29s
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/pd/NEXUS-FP4/project/.venv/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 417
+     0.00ns INFO     cocotb.regression                  Found test verification.testbench.test_mac.arithmetic
+     0.00ns INFO     cocotb.regression                  running arithmetic (1/1)
+ 13430.00ns INFO     cocotb.fp4_mac_baseline            Checked 1343 edges
+ 13430.00ns INFO     cocotb.regression                  arithmetic passed
+ 13430.00ns INFO     cocotb.regression                  ****************************************************************************************************
+                                                        ** TEST                                        STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************************
+                                                        ** verification.testbench.test_mac.arithmetic   PASS       13430.00           0.20      67704.14  **
+                                                        ****************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                            13430.00           0.25      53046.21  **
+                                                        ****************************************************************************************************
+                                                        
+VCD info: dumpfile trace.vcd opened for output.
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/pd/NEXUS-FP4/project/.venv/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 418
+     0.00ns INFO     cocotb.regression                  Found test verification.testbench.test_array.array
+     0.00ns INFO     cocotb.regression                  running array (1/1)
+   262.00ns INFO     cocotb.nexus_fp4_top               case=0 blocks=1 cycles=19 stalls=0
+   452.00ns INFO     cocotb.nexus_fp4_top               case=1 blocks=1 cycles=19 stalls=0
+   642.00ns INFO     cocotb.nexus_fp4_top               case=2 blocks=1 cycles=19 stalls=0
+   832.00ns INFO     cocotb.nexus_fp4_top               case=3 blocks=1 cycles=19 stalls=0
+  1192.00ns INFO     cocotb.nexus_fp4_top               case=4 blocks=2 cycles=36 stalls=0
+  1682.00ns INFO     cocotb.nexus_fp4_top               case=5 blocks=2 cycles=49 stalls=13
+  2042.00ns INFO     cocotb.nexus_fp4_top               case=6 blocks=2 cycles=36 stalls=0
+  2402.00ns INFO     cocotb.nexus_fp4_top               case=7 blocks=2 cycles=36 stalls=0
+  2762.00ns INFO     cocotb.nexus_fp4_top               case=8 blocks=2 cycles=36 stalls=0
+  3122.00ns INFO     cocotb.nexus_fp4_top               case=9 blocks=2 cycles=36 stalls=0
+  3482.00ns INFO     cocotb.nexus_fp4_top               case=10 blocks=2 cycles=36 stalls=0
+  3842.00ns INFO     cocotb.nexus_fp4_top               case=11 blocks=2 cycles=36 stalls=0
+  4202.00ns INFO     cocotb.nexus_fp4_top               case=12 blocks=2 cycles=36 stalls=0
+ 47742.00ns INFO     cocotb.nexus_fp4_top               case=13 blocks=256 cycles=4354 stalls=0
+ 47742.00ns INFO     cocotb.regression                  array passed
+ 47742.00ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** verification.testbench.test_array.array   PASS       47742.00           1.32      36242.97  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                         47742.00           1.38      34481.99  **
+                                                        *************************************************************************************************
+                                                        
+VCD info: dumpfile trace.vcd opened for output.
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/pd/NEXUS-FP4/project/.venv/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 418
+     0.00ns INFO     cocotb.regression                  Found test verification.testbench.test_array.array
+     0.00ns INFO     cocotb.regression                  running array (1/1)
+   282.00ns INFO     cocotb.nexus_fp4_top               case=0 blocks=1 cycles=21 stalls=0
+   492.00ns INFO     cocotb.nexus_fp4_top               case=1 blocks=1 cycles=21 stalls=0
+   702.00ns INFO     cocotb.nexus_fp4_top               case=2 blocks=1 cycles=21 stalls=0
+   912.00ns INFO     cocotb.nexus_fp4_top               case=3 blocks=1 cycles=21 stalls=0
+  1302.00ns INFO     cocotb.nexus_fp4_top               case=4 blocks=2 cycles=39 stalls=0
+  1832.00ns INFO     cocotb.nexus_fp4_top               case=5 blocks=2 cycles=53 stalls=14
+  2222.00ns INFO     cocotb.nexus_fp4_top               case=6 blocks=2 cycles=39 stalls=0
+  2612.00ns INFO     cocotb.nexus_fp4_top               case=7 blocks=2 cycles=39 stalls=0
+  3002.00ns INFO     cocotb.nexus_fp4_top               case=8 blocks=2 cycles=39 stalls=0
+  3392.00ns INFO     cocotb.nexus_fp4_top               case=9 blocks=2 cycles=39 stalls=0
+  3782.00ns INFO     cocotb.nexus_fp4_top               case=10 blocks=2 cycles=39 stalls=0
+  4172.00ns INFO     cocotb.nexus_fp4_top               case=11 blocks=2 cycles=39 stalls=0
+  4562.00ns INFO     cocotb.nexus_fp4_top               case=12 blocks=2 cycles=39 stalls=0
+ 50672.00ns INFO     cocotb.nexus_fp4_top               case=13 blocks=256 cycles=4611 stalls=0
+ 50672.00ns INFO     cocotb.regression                  array passed
+ 50672.00ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** verification.testbench.test_array.array   PASS       50672.00           0.77      66044.54  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                         50672.00           0.81      62299.16  **
+                                                        *************************************************************************************************
+                                                        
+VCD info: dumpfile trace.vcd opened for output.
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/pd/NEXUS-FP4/project/.venv/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 418
+     0.00ns INFO     cocotb.regression                  Found test verification.testbench.test_array.array
+     0.00ns INFO     cocotb.regression                  running array (1/1)
+   322.00ns INFO     cocotb.nexus_fp4_top               case=0 blocks=1 cycles=25 stalls=0
+   572.00ns INFO     cocotb.nexus_fp4_top               case=1 blocks=1 cycles=25 stalls=0
+   822.00ns INFO     cocotb.nexus_fp4_top               case=2 blocks=1 cycles=25 stalls=0
+  1072.00ns INFO     cocotb.nexus_fp4_top               case=3 blocks=1 cycles=25 stalls=0
+  1522.00ns INFO     cocotb.nexus_fp4_top               case=4 blocks=2 cycles=45 stalls=0
+  2132.00ns INFO     cocotb.nexus_fp4_top               case=5 blocks=2 cycles=61 stalls=16
+  2582.00ns INFO     cocotb.nexus_fp4_top               case=6 blocks=2 cycles=45 stalls=0
+  3032.00ns INFO     cocotb.nexus_fp4_top               case=7 blocks=2 cycles=45 stalls=0
+  3482.00ns INFO     cocotb.nexus_fp4_top               case=8 blocks=2 cycles=45 stalls=0
+  3932.00ns INFO     cocotb.nexus_fp4_top               case=9 blocks=2 cycles=45 stalls=0
+  4382.00ns INFO     cocotb.nexus_fp4_top               case=10 blocks=2 cycles=45 stalls=0
+  4832.00ns INFO     cocotb.nexus_fp4_top               case=11 blocks=2 cycles=45 stalls=0
+  5282.00ns INFO     cocotb.nexus_fp4_top               case=12 blocks=2 cycles=45 stalls=0
+ 56532.00ns INFO     cocotb.nexus_fp4_top               case=13 blocks=256 cycles=5125 stalls=0
+ 56532.00ns INFO     cocotb.regression                  array passed
+ 56532.00ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** verification.testbench.test_array.array   PASS       56532.00           1.46      38705.65  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                         56532.00           1.54      36674.47  **
+                                                        *************************************************************************************************
+                                                        
+VCD info: dumpfile trace.vcd opened for output.
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/pd/NEXUS-FP4/project/.venv/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 418
+     0.00ns INFO     cocotb.regression                  Found test verification.testbench.test_array.array
+     0.00ns INFO     cocotb.regression                  running array (1/1)
+   282.00ns INFO     cocotb.nexus_fp4_top               case=0 blocks=1 cycles=21 stalls=0
+   492.00ns INFO     cocotb.nexus_fp4_top               case=1 blocks=1 cycles=21 stalls=0
+   702.00ns INFO     cocotb.nexus_fp4_top               case=2 blocks=1 cycles=21 stalls=0
+   912.00ns INFO     cocotb.nexus_fp4_top               case=3 blocks=1 cycles=21 stalls=0
+  1302.00ns INFO     cocotb.nexus_fp4_top               case=4 blocks=2 cycles=39 stalls=0
+  1832.00ns INFO     cocotb.nexus_fp4_top               case=5 blocks=2 cycles=53 stalls=14
+  2222.00ns INFO     cocotb.nexus_fp4_top               case=6 blocks=2 cycles=39 stalls=0
+  2612.00ns INFO     cocotb.nexus_fp4_top               case=7 blocks=2 cycles=39 stalls=0
+  3002.00ns INFO     cocotb.nexus_fp4_top               case=8 blocks=2 cycles=39 stalls=0
+  3392.00ns INFO     cocotb.nexus_fp4_top               case=9 blocks=2 cycles=39 stalls=0
+  3782.00ns INFO     cocotb.nexus_fp4_top               case=10 blocks=2 cycles=39 stalls=0
+  4172.00ns INFO     cocotb.nexus_fp4_top               case=11 blocks=2 cycles=39 stalls=0
+  4562.00ns INFO     cocotb.nexus_fp4_top               case=12 blocks=2 cycles=39 stalls=0
+ 50672.00ns INFO     cocotb.nexus_fp4_top               case=13 blocks=256 cycles=4611 stalls=0
+ 50672.00ns INFO     cocotb.regression                  array passed
+ 50672.00ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** verification.testbench.test_array.array   PASS       50672.00           0.85      59811.77  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                         50672.00           0.90      56056.66  **
+                                                        *************************************************************************************************
+                                                        
+VCD info: dumpfile trace.vcd opened for output.
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/pd/NEXUS-FP4/project/.venv/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 418
+     0.00ns INFO     cocotb.regression                  Found test verification.testbench.test_array.array
+     0.00ns INFO     cocotb.regression                  running array (1/1)
+   322.00ns INFO     cocotb.nexus_fp4_top               case=0 blocks=1 cycles=25 stalls=0
+   572.00ns INFO     cocotb.nexus_fp4_top               case=1 blocks=1 cycles=25 stalls=0
+   822.00ns INFO     cocotb.nexus_fp4_top               case=2 blocks=1 cycles=25 stalls=0
+  1072.00ns INFO     cocotb.nexus_fp4_top               case=3 blocks=1 cycles=25 stalls=0
+  1522.00ns INFO     cocotb.nexus_fp4_top               case=4 blocks=2 cycles=45 stalls=0
+  2132.00ns INFO     cocotb.nexus_fp4_top               case=5 blocks=2 cycles=61 stalls=16
+  2582.00ns INFO     cocotb.nexus_fp4_top               case=6 blocks=2 cycles=45 stalls=0
+  3032.00ns INFO     cocotb.nexus_fp4_top               case=7 blocks=2 cycles=45 stalls=0
+  3482.00ns INFO     cocotb.nexus_fp4_top               case=8 blocks=2 cycles=45 stalls=0
+  3932.00ns INFO     cocotb.nexus_fp4_top               case=9 blocks=2 cycles=45 stalls=0
+  4382.00ns INFO     cocotb.nexus_fp4_top               case=10 blocks=2 cycles=45 stalls=0
+  4832.00ns INFO     cocotb.nexus_fp4_top               case=11 blocks=2 cycles=45 stalls=0
+  5282.00ns INFO     cocotb.nexus_fp4_top               case=12 blocks=2 cycles=45 stalls=0
+ 56532.00ns INFO     cocotb.nexus_fp4_top               case=13 blocks=256 cycles=5125 stalls=0
+ 56532.00ns INFO     cocotb.regression                  array passed
+ 56532.00ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** verification.testbench.test_array.array   PASS       56532.00           0.78      72308.93  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                         56532.00           0.82      69064.55  **
+                                                        *************************************************************************************************
+                                                        
+VCD info: dumpfile trace.vcd opened for output.
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/pd/NEXUS-FP4/project/.venv/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 418
+     0.00ns INFO     cocotb.regression                  Found test verification.testbench.test_array.array
+     0.00ns INFO     cocotb.regression                  running array (1/1)
+   402.00ns INFO     cocotb.nexus_fp4_top               case=0 blocks=1 cycles=33 stalls=0
+   732.00ns INFO     cocotb.nexus_fp4_top               case=1 blocks=1 cycles=33 stalls=0
+  1062.00ns INFO     cocotb.nexus_fp4_top               case=2 blocks=1 cycles=33 stalls=0
+  1392.00ns INFO     cocotb.nexus_fp4_top               case=3 blocks=1 cycles=33 stalls=0
+  1962.00ns INFO     cocotb.nexus_fp4_top               case=4 blocks=2 cycles=57 stalls=0
+  2732.00ns INFO     cocotb.nexus_fp4_top               case=5 blocks=2 cycles=77 stalls=20
+  3302.00ns INFO     cocotb.nexus_fp4_top               case=6 blocks=2 cycles=57 stalls=0
+  3872.00ns INFO     cocotb.nexus_fp4_top               case=7 blocks=2 cycles=57 stalls=0
+  4442.00ns INFO     cocotb.nexus_fp4_top               case=8 blocks=2 cycles=57 stalls=0
+  5012.00ns INFO     cocotb.nexus_fp4_top               case=9 blocks=2 cycles=57 stalls=0
+  5582.00ns INFO     cocotb.nexus_fp4_top               case=10 blocks=2 cycles=57 stalls=0
+  6152.00ns INFO     cocotb.nexus_fp4_top               case=11 blocks=2 cycles=57 stalls=0
+  6722.00ns INFO     cocotb.nexus_fp4_top               case=12 blocks=2 cycles=57 stalls=0
+ 68252.00ns INFO     cocotb.nexus_fp4_top               case=13 blocks=256 cycles=6153 stalls=0
+ 68252.00ns INFO     cocotb.regression                  array passed
+ 68252.00ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** verification.testbench.test_array.array   PASS       68252.00           1.96      34774.18  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                         68252.00           2.03      33600.25  **
+                                                        *************************************************************************************************
+                                                        
+VCD info: dumpfile trace.vcd opened for output.
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/pd/NEXUS-FP4/project/.venv/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 418
+     0.00ns INFO     cocotb.regression                  Found test verification.testbench.test_array.array
+     0.00ns INFO     cocotb.regression                  running array (1/1)
+   322.00ns INFO     cocotb.nexus_fp4_top               case=0 blocks=1 cycles=25 stalls=0
+   572.00ns INFO     cocotb.nexus_fp4_top               case=1 blocks=1 cycles=25 stalls=0
+   822.00ns INFO     cocotb.nexus_fp4_top               case=2 blocks=1 cycles=25 stalls=0
+  1072.00ns INFO     cocotb.nexus_fp4_top               case=3 blocks=1 cycles=25 stalls=0
+  1522.00ns INFO     cocotb.nexus_fp4_top               case=4 blocks=2 cycles=45 stalls=0
+  2132.00ns INFO     cocotb.nexus_fp4_top               case=5 blocks=2 cycles=61 stalls=16
+  2582.00ns INFO     cocotb.nexus_fp4_top               case=6 blocks=2 cycles=45 stalls=0
+  3032.00ns INFO     cocotb.nexus_fp4_top               case=7 blocks=2 cycles=45 stalls=0
+  3482.00ns INFO     cocotb.nexus_fp4_top               case=8 blocks=2 cycles=45 stalls=0
+  3932.00ns INFO     cocotb.nexus_fp4_top               case=9 blocks=2 cycles=45 stalls=0
+  4382.00ns INFO     cocotb.nexus_fp4_top               case=10 blocks=2 cycles=45 stalls=0
+  4832.00ns INFO     cocotb.nexus_fp4_top               case=11 blocks=2 cycles=45 stalls=0
+  5282.00ns INFO     cocotb.nexus_fp4_top               case=12 blocks=2 cycles=45 stalls=0
+ 56532.00ns INFO     cocotb.nexus_fp4_top               case=13 blocks=256 cycles=5125 stalls=0
+ 56532.00ns INFO     cocotb.regression                  array passed
+ 56532.00ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** verification.testbench.test_array.array   PASS       56532.00           1.12      50575.96  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                         56532.00           1.17      48187.32  **
+                                                        *************************************************************************************************
+                                                        
+VCD info: dumpfile trace.vcd opened for output.
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/pd/NEXUS-FP4/project/.venv/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 418
+     0.00ns INFO     cocotb.regression                  Found test verification.testbench.test_array.array
+     0.00ns INFO     cocotb.regression                  running array (1/1)
+   402.00ns INFO     cocotb.nexus_fp4_top               case=0 blocks=1 cycles=33 stalls=0
+   732.00ns INFO     cocotb.nexus_fp4_top               case=1 blocks=1 cycles=33 stalls=0
+  1062.00ns INFO     cocotb.nexus_fp4_top               case=2 blocks=1 cycles=33 stalls=0
+  1392.00ns INFO     cocotb.nexus_fp4_top               case=3 blocks=1 cycles=33 stalls=0
+  1962.00ns INFO     cocotb.nexus_fp4_top               case=4 blocks=2 cycles=57 stalls=0
+  2732.00ns INFO     cocotb.nexus_fp4_top               case=5 blocks=2 cycles=77 stalls=20
+  3302.00ns INFO     cocotb.nexus_fp4_top               case=6 blocks=2 cycles=57 stalls=0
+  3872.00ns INFO     cocotb.nexus_fp4_top               case=7 blocks=2 cycles=57 stalls=0
+  4442.00ns INFO     cocotb.nexus_fp4_top               case=8 blocks=2 cycles=57 stalls=0
+  5012.00ns INFO     cocotb.nexus_fp4_top               case=9 blocks=2 cycles=57 stalls=0
+  5582.00ns INFO     cocotb.nexus_fp4_top               case=10 blocks=2 cycles=57 stalls=0
+  6152.00ns INFO     cocotb.nexus_fp4_top               case=11 blocks=2 cycles=57 stalls=0
+  6722.00ns INFO     cocotb.nexus_fp4_top               case=12 blocks=2 cycles=57 stalls=0
+ 68252.00ns INFO     cocotb.nexus_fp4_top               case=13 blocks=256 cycles=6153 stalls=0
+ 68252.00ns INFO     cocotb.regression                  array passed
+ 68252.00ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** verification.testbench.test_array.array   PASS       68252.00           1.47      46424.42  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                         68252.00           1.53      44496.72  **
+                                                        *************************************************************************************************
+                                                        
+VCD info: dumpfile trace.vcd opened for output.
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/pd/NEXUS-FP4/project/.venv/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 418
+     0.00ns INFO     cocotb.regression                  Found test verification.testbench.test_array.array
+     0.00ns INFO     cocotb.regression                  running array (1/1)
+   562.00ns INFO     cocotb.nexus_fp4_top               case=0 blocks=1 cycles=49 stalls=0
+  1052.00ns INFO     cocotb.nexus_fp4_top               case=1 blocks=1 cycles=49 stalls=0
+  1542.00ns INFO     cocotb.nexus_fp4_top               case=2 blocks=1 cycles=49 stalls=0
+  2032.00ns INFO     cocotb.nexus_fp4_top               case=3 blocks=1 cycles=49 stalls=0
+  2842.00ns INFO     cocotb.nexus_fp4_top               case=4 blocks=2 cycles=81 stalls=0
+  3932.00ns INFO     cocotb.nexus_fp4_top               case=5 blocks=2 cycles=109 stalls=28
+  4742.00ns INFO     cocotb.nexus_fp4_top               case=6 blocks=2 cycles=81 stalls=0
+  5552.00ns INFO     cocotb.nexus_fp4_top               case=7 blocks=2 cycles=81 stalls=0
+  6362.00ns INFO     cocotb.nexus_fp4_top               case=8 blocks=2 cycles=81 stalls=0
+  7172.00ns INFO     cocotb.nexus_fp4_top               case=9 blocks=2 cycles=81 stalls=0
+  7982.00ns INFO     cocotb.nexus_fp4_top               case=10 blocks=2 cycles=81 stalls=0
+  8792.00ns INFO     cocotb.nexus_fp4_top               case=11 blocks=2 cycles=81 stalls=0
+  9602.00ns INFO     cocotb.nexus_fp4_top               case=12 blocks=2 cycles=81 stalls=0
+ 91692.00ns INFO     cocotb.nexus_fp4_top               case=13 blocks=256 cycles=8209 stalls=0
+ 91692.00ns INFO     cocotb.regression                  array passed
+ 91692.00ns INFO     cocotb.regression                  *************************************************************************************************
+                                                        ** TEST                                     STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************
+                                                        ** verification.testbench.test_array.array   PASS       91692.00           1.78      51482.40  **
+                                                        *************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                         91692.00           1.84      49889.73  **
+                                                        *************************************************************************************************
+                                                        
+VCD info: dumpfile trace.vcd opened for output.
+PASS 16129 distinct scale pairs, 16384 outputs
+verification/testbench/scales.sv:39: $finish called at 2007080000 (1ps)
+build/raw-test.hWt4Kfrt
+VCD info: dumpfile raw.vcd opened for output.
+PASS 4096 raw partial sums
+verification/testbench/raw.sv:33: $finish called at 10360000 (1ps)
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:79   in set_program_name_in_venv        Did not detect Python virtual environment. Using system-wide Python interpreter
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /home/pd/NEXUS-FP4/project/.venv/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with supplied seed 418
+     0.00ns INFO     cocotb.regression                  Found test verification.testbench.end_to_end.host_round_trip
+     0.00ns INFO     cocotb.regression                  running host_round_trip (1/1)
+ 19480.00ns INFO     cocotb.nexus_fp4_top               96 scaled RTL entries matched exact dequantized dots and FP32 outputs
+ 19480.00ns INFO     cocotb.regression                  host_round_trip passed
+ 19480.00ns INFO     cocotb.regression                  ***********************************************************************************************************
+                                                        ** TEST                                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***********************************************************************************************************
+                                                        ** verification.testbench.end_to_end.host_round_trip   PASS       19480.00           0.45      42901.39  **
+                                                        ***********************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                                   19480.00           0.52      37524.56  **
+                                                        ***********************************************************************************************************
+                                                        
+VCD info: dumpfile trace.vcd opened for output.
+Regression passed. Physical reports require separate signoff checks.

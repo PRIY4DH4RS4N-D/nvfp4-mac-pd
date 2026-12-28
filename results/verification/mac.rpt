@@ -1,0 +1,1056 @@
+Loaded SDC plugin
+
+-- Running command `read_verilog -sv rtl/arithmetic/fp4_decoder.sv rtl/arithmetic/mac_accumulator.sv rtl/baseline/fp4_mac_baseline.sv rtl/baseline/fp4_multiplier_baseline.sv; hierarchy -check -top fp4_mac_baseline; synth -top fp4_mac_baseline; check -assert; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/arithmetic/fp4_decoder.sv
+Parsing SystemVerilog input from `rtl/arithmetic/fp4_decoder.sv' to AST representation.
+Generating RTLIL representation for module `\fp4_decoder'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/arithmetic/mac_accumulator.sv
+Parsing SystemVerilog input from `rtl/arithmetic/mac_accumulator.sv' to AST representation.
+Generating RTLIL representation for module `\mac_accumulator'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/baseline/fp4_mac_baseline.sv
+Parsing SystemVerilog input from `rtl/baseline/fp4_mac_baseline.sv' to AST representation.
+Generating RTLIL representation for module `\fp4_mac_baseline'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/baseline/fp4_multiplier_baseline.sv
+Parsing SystemVerilog input from `rtl/baseline/fp4_multiplier_baseline.sv' to AST representation.
+Generating RTLIL representation for module `\fp4_multiplier_baseline'.
+Successfully finished Verilog frontend.
+
+5. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1. Analyzing design hierarchy..
+Top module:  \fp4_mac_baseline
+Used module:     \mac_accumulator
+Used module:     \fp4_multiplier_baseline
+Used module:         \fp4_decoder
+Parameter 1 (\W) = 13
+
+5.2. Executing AST frontend in derive mode using pre-parsed AST for module `\mac_accumulator'.
+Parameter 1 (\W) = 13
+Generating RTLIL representation for module `$paramod\mac_accumulator\W=s32'00000000000000000000000000001101'.
+
+5.3. Analyzing design hierarchy..
+Top module:  \fp4_mac_baseline
+Used module:     $paramod\mac_accumulator\W=s32'00000000000000000000000000001101
+Used module:     \fp4_multiplier_baseline
+Used module:         \fp4_decoder
+
+5.4. Analyzing design hierarchy..
+Top module:  \fp4_mac_baseline
+Used module:     $paramod\mac_accumulator\W=s32'00000000000000000000000000001101
+Used module:     \fp4_multiplier_baseline
+Used module:         \fp4_decoder
+Removing unused module `\mac_accumulator'.
+Removed 1 unused modules.
+Mapping positional arguments of cell fp4_multiplier_baseline.db (fp4_decoder).
+Mapping positional arguments of cell fp4_multiplier_baseline.da (fp4_decoder).
+Mapping positional arguments of cell fp4_mac_baseline.acc ($paramod\mac_accumulator\W=s32'00000000000000000000000000001101).
+Mapping positional arguments of cell fp4_mac_baseline.mult (fp4_multiplier_baseline).
+
+6. Executing SYNTH pass.
+
+6.1. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1.1. Analyzing design hierarchy..
+Top module:  \fp4_mac_baseline
+Used module:     $paramod\mac_accumulator\W=s32'00000000000000000000000000001101
+Used module:     \fp4_multiplier_baseline
+Used module:         \fp4_decoder
+
+6.1.2. Analyzing design hierarchy..
+Top module:  \fp4_mac_baseline
+Used module:     $paramod\mac_accumulator\W=s32'00000000000000000000000000001101
+Used module:     \fp4_multiplier_baseline
+Used module:         \fp4_decoder
+Removed 0 unused modules.
+
+6.2. Executing PROC pass (convert processes to netlists).
+
+6.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/arithmetic/mac_accumulator.sv:9$11 in module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101.
+Marked 1 switch rules as full_case in process $proc$rtl/arithmetic/fp4_decoder.sv:4$1 in module fp4_decoder.
+Removed a total of 0 dead cases.
+
+6.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 1 assignment to connection.
+
+6.2.4. Executing PROC_INIT pass (extract init attributes).
+
+6.2.5. Executing PROC_ARST pass (detect async resets in processes).
+
+6.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~3 debug messages>
+
+6.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\mac_accumulator\W=s32'00000000000000000000000000001101.$proc$rtl/arithmetic/mac_accumulator.sv:9$11'.
+     1/3: $0\overflow[0:0]
+     2/3: $0\out_valid[0:0]
+     3/3: $0\sum[12:0]
+Creating decoders for process `\fp4_decoder.$proc$rtl/arithmetic/fp4_decoder.sv:4$1'.
+     1/1: $1\magnitude[4:0]
+
+6.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\fp4_decoder.\magnitude' from process `\fp4_decoder.$proc$rtl/arithmetic/fp4_decoder.sv:4$1'.
+
+6.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod\mac_accumulator\W=s32'00000000000000000000000000001101.\sum' using process `$paramod\mac_accumulator\W=s32'00000000000000000000000000001101.$proc$rtl/arithmetic/mac_accumulator.sv:9$11'.
+  created $dff cell `$procdff$35' with positive edge clock.
+Creating register for signal `$paramod\mac_accumulator\W=s32'00000000000000000000000000001101.\out_valid' using process `$paramod\mac_accumulator\W=s32'00000000000000000000000000001101.$proc$rtl/arithmetic/mac_accumulator.sv:9$11'.
+  created $dff cell `$procdff$36' with positive edge clock.
+Creating register for signal `$paramod\mac_accumulator\W=s32'00000000000000000000000000001101.\overflow' using process `$paramod\mac_accumulator\W=s32'00000000000000000000000000001101.$proc$rtl/arithmetic/mac_accumulator.sv:9$11'.
+  created $dff cell `$procdff$37' with positive edge clock.
+
+6.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `$paramod\mac_accumulator\W=s32'00000000000000000000000000001101.$proc$rtl/arithmetic/mac_accumulator.sv:9$11'.
+Removing empty process `$paramod\mac_accumulator\W=s32'00000000000000000000000000001101.$proc$rtl/arithmetic/mac_accumulator.sv:9$11'.
+Found and cleaned up 1 empty switch in `\fp4_decoder.$proc$rtl/arithmetic/fp4_decoder.sv:4$1'.
+Removing empty process `fp4_decoder.$proc$rtl/arithmetic/fp4_decoder.sv:4$1'.
+Cleaned up 3 empty switches.
+
+6.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp4_multiplier_baseline.
+Optimizing module fp4_mac_baseline.
+Optimizing module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101.
+Optimizing module fp4_decoder.
+<suppressed ~1 debug messages>
+
+6.3. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp4_multiplier_baseline.
+Optimizing module fp4_mac_baseline.
+Optimizing module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101.
+Optimizing module fp4_decoder.
+
+6.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp4_multiplier_baseline..
+Finding unused cells or wires in module \fp4_mac_baseline..
+Finding unused cells or wires in module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101..
+Finding unused cells or wires in module \fp4_decoder..
+Removed 0 unused cells and 13 unused wires.
+<suppressed ~3 debug messages>
+
+6.5. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101...
+Checking module fp4_decoder...
+Checking module fp4_mac_baseline...
+Checking module fp4_multiplier_baseline...
+Found and reported 0 problems.
+
+6.6. Executing OPT pass (performing simple optimizations).
+
+6.6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101.
+Optimizing module fp4_decoder.
+Optimizing module fp4_mac_baseline.
+Optimizing module fp4_multiplier_baseline.
+
+6.6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mac_accumulator\W=s32'00000000000000000000000000001101'.
+Finding identical cells in module `\fp4_decoder'.
+Finding identical cells in module `\fp4_mac_baseline'.
+Finding identical cells in module `\fp4_multiplier_baseline'.
+Removed a total of 0 cells.
+
+6.6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp4_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp4_mac_baseline..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \fp4_multiplier_baseline..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~5 debug messages>
+
+6.6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101.
+  Optimizing cells in module \fp4_decoder.
+  Optimizing cells in module \fp4_mac_baseline.
+  Optimizing cells in module \fp4_multiplier_baseline.
+Performed a total of 0 changes.
+
+6.6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mac_accumulator\W=s32'00000000000000000000000000001101'.
+Finding identical cells in module `\fp4_decoder'.
+Finding identical cells in module `\fp4_mac_baseline'.
+Finding identical cells in module `\fp4_multiplier_baseline'.
+Removed a total of 0 cells.
+
+6.6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101..
+Finding unused cells or wires in module \fp4_decoder..
+Finding unused cells or wires in module \fp4_mac_baseline..
+Finding unused cells or wires in module \fp4_multiplier_baseline..
+
+6.6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101.
+Optimizing module fp4_decoder.
+Optimizing module fp4_mac_baseline.
+Optimizing module fp4_multiplier_baseline.
+
+6.6.9. Finished OPT passes. (There is nothing left to do.)
+
+6.7. Executing FSM pass (extract and optimize FSM).
+
+6.7.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+6.7.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+6.7.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101..
+Finding unused cells or wires in module \fp4_decoder..
+Finding unused cells or wires in module \fp4_mac_baseline..
+Finding unused cells or wires in module \fp4_multiplier_baseline..
+
+6.7.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.7.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+6.7.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+6.7.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+6.8. Executing OPT pass (performing simple optimizations).
+
+6.8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101.
+Optimizing module fp4_decoder.
+Optimizing module fp4_mac_baseline.
+Optimizing module fp4_multiplier_baseline.
+
+6.8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mac_accumulator\W=s32'00000000000000000000000000001101'.
+Finding identical cells in module `\fp4_decoder'.
+Finding identical cells in module `\fp4_mac_baseline'.
+Finding identical cells in module `\fp4_multiplier_baseline'.
+Removed a total of 0 cells.
+
+6.8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp4_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp4_mac_baseline..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \fp4_multiplier_baseline..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~5 debug messages>
+
+6.8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101.
+  Optimizing cells in module \fp4_decoder.
+  Optimizing cells in module \fp4_mac_baseline.
+  Optimizing cells in module \fp4_multiplier_baseline.
+Performed a total of 0 changes.
+
+6.8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mac_accumulator\W=s32'00000000000000000000000000001101'.
+Finding identical cells in module `\fp4_decoder'.
+Finding identical cells in module `\fp4_mac_baseline'.
+Finding identical cells in module `\fp4_multiplier_baseline'.
+Removed a total of 0 cells.
+
+6.8.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$37 ($dff) from module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101 (D = $logic_and$rtl/arithmetic/mac_accumulator.sv:16$14_Y, Q = \overflow, rval = 1'0).
+Adding SRST signal on $procdff$36 ($dff) from module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101 (D = \valid, Q = \out_valid, rval = 1'0).
+Adding SRST signal on $procdff$35 ($dff) from module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101 (D = $procmux$21_Y, Q = \sum, rval = 13'0000000000000).
+Adding EN signal on $auto$ff.cc:266:slice$40 ($sdff) from module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101 (D = \next_sum [12:0], Q = \sum).
+
+6.8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101..
+Finding unused cells or wires in module \fp4_decoder..
+Finding unused cells or wires in module \fp4_mac_baseline..
+Finding unused cells or wires in module \fp4_multiplier_baseline..
+Removed 4 unused cells and 4 unused wires.
+<suppressed ~5 debug messages>
+
+6.8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101.
+Optimizing module fp4_decoder.
+Optimizing module fp4_mac_baseline.
+Optimizing module fp4_multiplier_baseline.
+
+6.8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \fp4_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp4_mac_baseline..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \fp4_multiplier_baseline..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~2 debug messages>
+
+6.8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101.
+  Optimizing cells in module \fp4_decoder.
+  Optimizing cells in module \fp4_mac_baseline.
+  Optimizing cells in module \fp4_multiplier_baseline.
+Performed a total of 0 changes.
+
+6.8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mac_accumulator\W=s32'00000000000000000000000000001101'.
+Finding identical cells in module `\fp4_decoder'.
+Finding identical cells in module `\fp4_mac_baseline'.
+Finding identical cells in module `\fp4_multiplier_baseline'.
+Removed a total of 0 cells.
+
+6.8.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101..
+Finding unused cells or wires in module \fp4_decoder..
+Finding unused cells or wires in module \fp4_mac_baseline..
+Finding unused cells or wires in module \fp4_multiplier_baseline..
+
+6.8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101.
+Optimizing module fp4_decoder.
+Optimizing module fp4_mac_baseline.
+Optimizing module fp4_multiplier_baseline.
+
+6.8.16. Finished OPT passes. (There is nothing left to do.)
+
+6.9. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 5) from mux cell fp4_decoder.$procmux$27 ($pmux).
+Removed top 1 bits (of 3) from port B of cell fp4_decoder.$procmux$31_CMP0 ($eq).
+Removed top 1 bits (of 3) from port B of cell fp4_decoder.$procmux$32_CMP0 ($eq).
+Removed top 2 bits (of 3) from port B of cell fp4_decoder.$procmux$33_CMP0 ($eq).
+Removed top 1 bits (of 5) from wire fp4_decoder.magnitude.
+
+6.10. Executing PEEPOPT pass (run peephole optimizers).
+
+6.11. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101..
+Finding unused cells or wires in module \fp4_decoder..
+Finding unused cells or wires in module \fp4_mac_baseline..
+Finding unused cells or wires in module \fp4_multiplier_baseline..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+6.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101:
+  creating $macc model for $add$rtl/arithmetic/mac_accumulator.sv:8$10 ($add).
+  creating $alu model for $macc $add$rtl/arithmetic/mac_accumulator.sv:8$10.
+  creating $alu cell for $add$rtl/arithmetic/mac_accumulator.sv:8$10: $auto$alumacc.cc:485:replace_alu$43
+  created 1 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module fp4_decoder:
+  creating $macc model for $neg$rtl/arithmetic/fp4_decoder.sv:16$2 ($neg).
+  creating $alu model for $macc $neg$rtl/arithmetic/fp4_decoder.sv:16$2.
+  creating $alu cell for $neg$rtl/arithmetic/fp4_decoder.sv:16$2: $auto$alumacc.cc:485:replace_alu$46
+  created 1 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module fp4_mac_baseline:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module fp4_multiplier_baseline:
+  creating $macc model for $mul$rtl/baseline/fp4_multiplier_baseline.sv:5$9 ($mul).
+  creating $macc cell for $mul$rtl/baseline/fp4_multiplier_baseline.sv:5$9: $auto$alumacc.cc:365:replace_macc$49
+  created 0 $alu and 1 $macc cells.
+
+6.13. Executing SHARE pass (SAT-based resource sharing).
+
+6.14. Executing OPT pass (performing simple optimizations).
+
+6.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101.
+Optimizing module fp4_decoder.
+Optimizing module fp4_mac_baseline.
+Optimizing module fp4_multiplier_baseline.
+
+6.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mac_accumulator\W=s32'00000000000000000000000000001101'.
+Finding identical cells in module `\fp4_decoder'.
+Finding identical cells in module `\fp4_mac_baseline'.
+Finding identical cells in module `\fp4_multiplier_baseline'.
+Removed a total of 0 cells.
+
+6.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \fp4_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp4_mac_baseline..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \fp4_multiplier_baseline..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~2 debug messages>
+
+6.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101.
+  Optimizing cells in module \fp4_decoder.
+  Optimizing cells in module \fp4_mac_baseline.
+  Optimizing cells in module \fp4_multiplier_baseline.
+Performed a total of 0 changes.
+
+6.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mac_accumulator\W=s32'00000000000000000000000000001101'.
+Finding identical cells in module `\fp4_decoder'.
+Finding identical cells in module `\fp4_mac_baseline'.
+Finding identical cells in module `\fp4_multiplier_baseline'.
+Removed a total of 0 cells.
+
+6.14.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101..
+Finding unused cells or wires in module \fp4_decoder..
+Finding unused cells or wires in module \fp4_mac_baseline..
+Finding unused cells or wires in module \fp4_multiplier_baseline..
+
+6.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101.
+Optimizing module fp4_decoder.
+Optimizing module fp4_mac_baseline.
+Optimizing module fp4_multiplier_baseline.
+
+6.14.9. Finished OPT passes. (There is nothing left to do.)
+
+6.15. Executing MEMORY pass.
+
+6.15.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+6.15.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+6.15.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+6.15.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+6.15.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+6.15.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101..
+Finding unused cells or wires in module \fp4_decoder..
+Finding unused cells or wires in module \fp4_mac_baseline..
+Finding unused cells or wires in module \fp4_multiplier_baseline..
+
+6.15.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+6.15.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+6.15.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101..
+Finding unused cells or wires in module \fp4_decoder..
+Finding unused cells or wires in module \fp4_mac_baseline..
+Finding unused cells or wires in module \fp4_multiplier_baseline..
+
+6.15.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+6.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101..
+Finding unused cells or wires in module \fp4_decoder..
+Finding unused cells or wires in module \fp4_mac_baseline..
+Finding unused cells or wires in module \fp4_multiplier_baseline..
+
+6.17. Executing OPT pass (performing simple optimizations).
+
+6.17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101.
+Optimizing module fp4_decoder.
+Optimizing module fp4_mac_baseline.
+Optimizing module fp4_multiplier_baseline.
+
+6.17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mac_accumulator\W=s32'00000000000000000000000000001101'.
+Finding identical cells in module `\fp4_decoder'.
+Finding identical cells in module `\fp4_mac_baseline'.
+Finding identical cells in module `\fp4_multiplier_baseline'.
+Removed a total of 0 cells.
+
+6.17.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101..
+Finding unused cells or wires in module \fp4_decoder..
+Finding unused cells or wires in module \fp4_mac_baseline..
+Finding unused cells or wires in module \fp4_multiplier_baseline..
+
+6.17.5. Finished fast OPT passes.
+
+6.18. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+6.19. Executing OPT pass (performing simple optimizations).
+
+6.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101.
+Optimizing module fp4_decoder.
+Optimizing module fp4_mac_baseline.
+Optimizing module fp4_multiplier_baseline.
+
+6.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mac_accumulator\W=s32'00000000000000000000000000001101'.
+Finding identical cells in module `\fp4_decoder'.
+Finding identical cells in module `\fp4_mac_baseline'.
+Finding identical cells in module `\fp4_multiplier_baseline'.
+Removed a total of 0 cells.
+
+6.19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \fp4_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp4_mac_baseline..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \fp4_multiplier_baseline..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+<suppressed ~2 debug messages>
+
+6.19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101.
+  Optimizing cells in module \fp4_decoder.
+  Optimizing cells in module \fp4_mac_baseline.
+  Optimizing cells in module \fp4_multiplier_baseline.
+Performed a total of 0 changes.
+
+6.19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mac_accumulator\W=s32'00000000000000000000000000001101'.
+Finding identical cells in module `\fp4_decoder'.
+Finding identical cells in module `\fp4_mac_baseline'.
+Finding identical cells in module `\fp4_multiplier_baseline'.
+Removed a total of 0 cells.
+
+6.19.6. Executing OPT_SHARE pass.
+
+6.19.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.19.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101..
+Finding unused cells or wires in module \fp4_decoder..
+Finding unused cells or wires in module \fp4_mac_baseline..
+Finding unused cells or wires in module \fp4_multiplier_baseline..
+
+6.19.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101.
+Optimizing module fp4_decoder.
+Optimizing module fp4_mac_baseline.
+Optimizing module fp4_multiplier_baseline.
+
+6.19.10. Finished OPT passes. (There is nothing left to do.)
+
+6.20. Executing TECHMAP pass (map to technology primitives).
+
+6.20.1. Executing Verilog-2005 frontend: /nix/store/9r0bh7sp051dpm8km8bqlb028anpd3v3-yosys/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/nix/store/9r0bh7sp051dpm8km8bqlb028anpd3v3-yosys/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+6.20.2. Continuing TECHMAP pass.
+Using extmapper maccmap for cells of type $macc.
+  add \x * \y (5x5 bits, signed)
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001001 for cells of type $fa.
+Using template $paramod$d2fa05d38998afabc6d4f34471305d0af4b8b2df\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001001 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$33afdd83bf3811dac2de7a968d39eea5718691bc\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod$3e96e356bb68fcbd4f9c12f6d97ec8513d1af8c6\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $reduce_or.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000101 for cells of type $lcu.
+Using template $paramod$091610cd349a68bd5539cffd7126f0d76e9bca00\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $sdffe.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001110 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~678 debug messages>
+
+6.21. Executing OPT pass (performing simple optimizations).
+
+6.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101.
+<suppressed ~18 debug messages>
+Optimizing module fp4_decoder.
+<suppressed ~96 debug messages>
+Optimizing module fp4_mac_baseline.
+Optimizing module fp4_multiplier_baseline.
+<suppressed ~127 debug messages>
+
+6.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mac_accumulator\W=s32'00000000000000000000000000001101'.
+<suppressed ~21 debug messages>
+Finding identical cells in module `\fp4_decoder'.
+<suppressed ~27 debug messages>
+Finding identical cells in module `\fp4_mac_baseline'.
+Finding identical cells in module `\fp4_multiplier_baseline'.
+<suppressed ~72 debug messages>
+Removed a total of 40 cells.
+
+6.21.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.21.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101..
+Finding unused cells or wires in module \fp4_decoder..
+Finding unused cells or wires in module \fp4_mac_baseline..
+Finding unused cells or wires in module \fp4_multiplier_baseline..
+Removed 31 unused cells and 201 unused wires.
+<suppressed ~34 debug messages>
+
+6.21.5. Finished fast OPT passes.
+
+6.22. Executing ABC pass (technology mapping using ABC).
+
+6.22.1. Extracting gate netlist of module `$paramod\mac_accumulator\W=s32'00000000000000000000000000001101' to `<abc-temp-dir>/input.blif'..
+Extracted 87 gates and 112 wires to a netlist network with 25 inputs and 15 outputs.
+
+6.22.1.1. Executing ABC.
+Running ABC command: "/nix/store/6l3aj1gi4lja8z5s4lan2k2cfz9mqkrz-yosys-abc/bin/abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.1.2. Re-integrating ABC results.
+ABC RESULTS:               NOT cells:        1
+ABC RESULTS:                OR cells:        2
+ABC RESULTS:              NAND cells:       13
+ABC RESULTS:              XNOR cells:        8
+ABC RESULTS:            ANDNOT cells:       32
+ABC RESULTS:               NOR cells:        8
+ABC RESULTS:             ORNOT cells:        5
+ABC RESULTS:               XOR cells:       19
+ABC RESULTS:        internal signals:       72
+ABC RESULTS:           input signals:       25
+ABC RESULTS:          output signals:       15
+Removing temp directory.
+
+6.22.2. Extracting gate netlist of module `\fp4_decoder' to `<abc-temp-dir>/input.blif'..
+Extracted 51 gates and 57 wires to a netlist network with 4 inputs and 5 outputs.
+
+6.22.2.1. Executing ABC.
+Running ABC command: "/nix/store/6l3aj1gi4lja8z5s4lan2k2cfz9mqkrz-yosys-abc/bin/abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.2.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        1
+ABC RESULTS:               NOT cells:        3
+ABC RESULTS:             ORNOT cells:        2
+ABC RESULTS:                OR cells:        8
+ABC RESULTS:               XOR cells:        3
+ABC RESULTS:               MUX cells:        6
+ABC RESULTS:               NOR cells:        3
+ABC RESULTS:            ANDNOT cells:       12
+ABC RESULTS:        internal signals:       48
+ABC RESULTS:           input signals:        4
+ABC RESULTS:          output signals:        5
+Removing temp directory.
+
+6.22.3. Extracting gate netlist of module `\fp4_mac_baseline' to `<abc-temp-dir>/input.blif'..
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+6.22.4. Extracting gate netlist of module `\fp4_multiplier_baseline' to `<abc-temp-dir>/input.blif'..
+Extracted 138 gates and 148 wires to a netlist network with 10 inputs and 9 outputs.
+
+6.22.4.1. Executing ABC.
+Running ABC command: "/nix/store/6l3aj1gi4lja8z5s4lan2k2cfz9mqkrz-yosys-abc/bin/abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 13 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+6.22.4.2. Re-integrating ABC results.
+ABC RESULTS:              NAND cells:       11
+ABC RESULTS:             ORNOT cells:        3
+ABC RESULTS:               NOT cells:        5
+ABC RESULTS:               MUX cells:        1
+ABC RESULTS:              XNOR cells:        9
+ABC RESULTS:               AND cells:       14
+ABC RESULTS:               NOR cells:        1
+ABC RESULTS:                OR cells:       18
+ABC RESULTS:            ANDNOT cells:       39
+ABC RESULTS:               XOR cells:       37
+ABC RESULTS:        internal signals:      129
+ABC RESULTS:           input signals:       10
+ABC RESULTS:          output signals:        9
+Removing temp directory.
+
+6.23. Executing OPT pass (performing simple optimizations).
+
+6.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101.
+Optimizing module fp4_decoder.
+<suppressed ~4 debug messages>
+Optimizing module fp4_mac_baseline.
+Optimizing module fp4_multiplier_baseline.
+
+6.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\mac_accumulator\W=s32'00000000000000000000000000001101'.
+Finding identical cells in module `\fp4_decoder'.
+Finding identical cells in module `\fp4_mac_baseline'.
+Finding identical cells in module `\fp4_multiplier_baseline'.
+Removed a total of 0 cells.
+
+6.23.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101..
+Finding unused cells or wires in module \fp4_decoder..
+Finding unused cells or wires in module \fp4_mac_baseline..
+Finding unused cells or wires in module \fp4_multiplier_baseline..
+Removed 1 unused cells and 167 unused wires.
+<suppressed ~4 debug messages>
+
+6.23.5. Finished fast OPT passes.
+
+6.24. Executing HIERARCHY pass (managing design hierarchy).
+
+6.24.1. Analyzing design hierarchy..
+Top module:  \fp4_mac_baseline
+Used module:     $paramod\mac_accumulator\W=s32'00000000000000000000000000001101
+Used module:     \fp4_multiplier_baseline
+Used module:         \fp4_decoder
+
+6.24.2. Analyzing design hierarchy..
+Top module:  \fp4_mac_baseline
+Used module:     $paramod\mac_accumulator\W=s32'00000000000000000000000000001101
+Used module:     \fp4_multiplier_baseline
+Used module:         \fp4_decoder
+Removed 0 unused modules.
+
+6.25. Printing statistics.
+
+=== $paramod\mac_accumulator\W=s32'00000000000000000000000000001101 ===
+
+   Number of wires:                 84
+   Number of wire bits:            117
+   Number of public wires:           9
+   Number of public wire bits:      42
+   Number of ports:                  8
+   Number of port bits:             28
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                103
+     $_ANDNOT_                      32
+     $_NAND_                        13
+     $_NOR_                          8
+     $_NOT_                          1
+     $_ORNOT_                        5
+     $_OR_                           2
+     $_SDFFE_PP0P_                  13
+     $_SDFF_PP0_                     2
+     $_XNOR_                         8
+     $_XOR_                         19
+
+=== fp4_decoder ===
+
+   Number of wires:                 35
+   Number of wire bits:             45
+   Number of public wires:           3
+   Number of public wire bits:      13
+   Number of ports:                  2
+   Number of port bits:              9
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 37
+     $_ANDNOT_                      12
+     $_AND_                          1
+     $_MUX_                          6
+     $_NOR_                          3
+     $_NOT_                          2
+     $_ORNOT_                        2
+     $_OR_                           8
+     $_XOR_                          3
+
+=== fp4_mac_baseline ===
+
+   Number of wires:                 10
+   Number of wire bits:             36
+   Number of public wires:          10
+   Number of public wire bits:      36
+   Number of ports:                 10
+   Number of port bits:             36
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     $paramod\mac_accumulator\W=s32'00000000000000000000000000001101      1
+     fp4_multiplier_baseline         1
+
+=== fp4_multiplier_baseline ===
+
+   Number of wires:                134
+   Number of wire bits:            156
+   Number of public wires:           5
+   Number of public wire bits:      27
+   Number of ports:                  3
+   Number of port bits:             17
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                140
+     $_ANDNOT_                      39
+     $_AND_                         14
+     $_MUX_                          1
+     $_NAND_                        11
+     $_NOR_                          1
+     $_NOT_                          5
+     $_ORNOT_                        3
+     $_OR_                          18
+     $_XNOR_                         9
+     $_XOR_                         37
+     fp4_decoder                     2
+
+=== design hierarchy ===
+
+   fp4_mac_baseline                  1
+     $paramod\mac_accumulator\W=s32'00000000000000000000000000001101      1
+     fp4_multiplier_baseline         1
+       fp4_decoder                   2
+
+   Number of wires:                298
+   Number of wire bits:            399
+   Number of public wires:          30
+   Number of public wire bits:     131
+   Number of ports:                 25
+   Number of port bits:             99
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                315
+     $_ANDNOT_                      95
+     $_AND_                         16
+     $_MUX_                         13
+     $_NAND_                        24
+     $_NOR_                         15
+     $_NOT_                         10
+     $_ORNOT_                       12
+     $_OR_                          36
+     $_SDFFE_PP0P_                  13
+     $_SDFF_PP0_                     2
+     $_XNOR_                        17
+     $_XOR_                         62
+
+6.26. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101...
+Checking module fp4_decoder...
+Checking module fp4_mac_baseline...
+Checking module fp4_multiplier_baseline...
+Found and reported 0 problems.
+
+7. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\mac_accumulator\W=s32'00000000000000000000000000001101...
+Checking module fp4_decoder...
+Checking module fp4_mac_baseline...
+Checking module fp4_multiplier_baseline...
+Found and reported 0 problems.
+
+8. Printing statistics.
+
+=== $paramod\mac_accumulator\W=s32'00000000000000000000000000001101 ===
+
+   Number of wires:                 84
+   Number of wire bits:            117
+   Number of public wires:           9
+   Number of public wire bits:      42
+   Number of ports:                  8
+   Number of port bits:             28
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                103
+     $_ANDNOT_                      32
+     $_NAND_                        13
+     $_NOR_                          8
+     $_NOT_                          1
+     $_ORNOT_                        5
+     $_OR_                           2
+     $_SDFFE_PP0P_                  13
+     $_SDFF_PP0_                     2
+     $_XNOR_                         8
+     $_XOR_                         19
+
+=== fp4_decoder ===
+
+   Number of wires:                 35
+   Number of wire bits:             45
+   Number of public wires:           3
+   Number of public wire bits:      13
+   Number of ports:                  2
+   Number of port bits:              9
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 37
+     $_ANDNOT_                      12
+     $_AND_                          1
+     $_MUX_                          6
+     $_NOR_                          3
+     $_NOT_                          2
+     $_ORNOT_                        2
+     $_OR_                           8
+     $_XOR_                          3
+
+=== fp4_mac_baseline ===
+
+   Number of wires:                 10
+   Number of wire bits:             36
+   Number of public wires:          10
+   Number of public wire bits:      36
+   Number of ports:                 10
+   Number of port bits:             36
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  2
+     $paramod\mac_accumulator\W=s32'00000000000000000000000000001101      1
+     fp4_multiplier_baseline         1
+
+=== fp4_multiplier_baseline ===
+
+   Number of wires:                134
+   Number of wire bits:            156
+   Number of public wires:           5
+   Number of public wire bits:      27
+   Number of ports:                  3
+   Number of port bits:             17
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                140
+     $_ANDNOT_                      39
+     $_AND_                         14
+     $_MUX_                          1
+     $_NAND_                        11
+     $_NOR_                          1
+     $_NOT_                          5
+     $_ORNOT_                        3
+     $_OR_                          18
+     $_XNOR_                         9
+     $_XOR_                         37
+     fp4_decoder                     2
+
+=== design hierarchy ===
+
+   fp4_mac_baseline                  1
+     $paramod\mac_accumulator\W=s32'00000000000000000000000000001101      1
+     fp4_multiplier_baseline         1
+       fp4_decoder                   2
+
+   Number of wires:                298
+   Number of wire bits:            399
+   Number of public wires:          30
+   Number of public wire bits:     131
+   Number of ports:                 25
+   Number of port bits:             99
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                315
+     $_ANDNOT_                      95
+     $_AND_                         16
+     $_MUX_                         13
+     $_NAND_                        24
+     $_NOR_                         15
+     $_NOT_                         10
+     $_ORNOT_                       12
+     $_OR_                          36
+     $_SDFFE_PP0P_                  13
+     $_SDFF_PP0_                     2
+     $_XNOR_                        17
+     $_XOR_                         62
+
+End of script. Logfile hash: 9d42c69469, CPU: user 0.15s system 0.02s, MEM: 43.45 MB peak
+Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41, clang++ 17.0.6 -fPIC -O3)
+Time spent: 52% 1x abc (0 sec), 12% 20x opt_expr (0 sec), ...
