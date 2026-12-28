@@ -1,0 +1,22 @@
+OpenSTA 2.6.0 GITDIR-NOT Copyright (c) 2024, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Warning: runs/repair_20261228T001248Z/final/nl/nexus_fp4_top.nl.v line 37475, module sky130_fd_sc_hd__tapvpwrvgnd_1 not found. Creating black box for TAP_TAPCELL_ROW_0_364.
+Warning: runs/repair_20261228T001248Z/final/nl/nexus_fp4_top.nl.v line 45305, module sky130_ef_sc_hd__decap_12 not found. Creating black box for FILLER_0_3.
+Warning: runs/repair_20261228T001248Z/final/nl/nexus_fp4_top.nl.v line 45307, module sky130_fd_sc_hd__fill_1 not found. Creating black box for FILLER_0_27.
+Warning: runs/repair_20261228T001248Z/final/nl/nexus_fp4_top.nl.v line 45356, module sky130_fd_sc_hd__fill_2 not found. Creating black box for FILLER_0_457.
+Annotated 32804 pin activities.
+Group                      Internal      Switching        Leakage          Total
+                              Power          Power          Power          Power (Watts)
+--------------------------------------------------------------------------------
+Sequential           1.19444111e-03 1.96455821e-05 9.87693127e-09 1.21409656e-03  37.2%
+Combinational        3.97260970e-04 5.88630501e-04 3.17402673e-08 9.85923223e-04  30.2%
+Clock                5.08924539e-04 5.54245315e-04 2.16592948e-08 1.06319156e-03  32.6%
+Macro                0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+Pad                  0.00000000e+00 0.00000000e+00 0.00000000e+00 0.00000000e+00   0.0%
+--------------------------------------------------------------------------------
+Total                2.10065721e-03 1.16252177e-03 6.32760475e-08 3.26324231e-03 100.0%
+                              64.4%          35.6%           0.0%
